@@ -26,7 +26,6 @@ abstract final class LaunchFlags {
   static const String instance = String.fromEnvironment('KOMET_INSTANCE');
   static const String updateBaseUrl = String.fromEnvironment(
     'KOMET_UPDATE_BASE_URL',
-    defaultValue: 'https://cdn.komet.pw',
   );
   static const String reviewPhone = String.fromEnvironment(
     'KOMET_REVIEW_PHONE',

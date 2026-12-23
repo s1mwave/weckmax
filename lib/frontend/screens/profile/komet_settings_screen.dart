@@ -23,7 +23,7 @@ class KometSettingsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: cs.surface,
       appBar: ConnectionTitleBar(
-        titleText: 'Komet',
+        titleText: 'WeckMax',
         backgroundColor: cs.surface,
       ),
       body: SafeArea(

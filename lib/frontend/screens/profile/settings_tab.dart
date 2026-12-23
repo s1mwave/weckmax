@@ -13,6 +13,7 @@ import '../../../core/config/build_profile.dart';
 import '../../../core/config/app_colors.dart';
 import '../../../core/config/komet_settings.dart';
 import '../../../core/config/legal_links.dart';
+import '../../../core/config/update_config.dart';
 import '../../../core/config/app_show_extra_info.dart';
 import '../../../core/storage/app_database.dart';
 import '../../../core/utils/format.dart';
@@ -930,7 +931,8 @@ class _SettingsTabState extends State<SettingsTab>
                     child: _buildSection(
                       context,
                       items: [
-                        if (BuildProfile.selfUpdate)
+                        if (BuildProfile.selfUpdate &&
+                            UpdateConfig.isConfigured)
                           _SettingsItem(
                             icon: Symbols.system_update,
                             label: _isCheckingForUpdates
@@ -947,7 +949,7 @@ class _SettingsTabState extends State<SettingsTab>
                             height: 22,
                             color: cs.onSurfaceVariant,
                           ),
-                          label: 'Komet',
+                          label: 'WeckMax',
                           spotlightId: SpotlightIds.settingsKomet,
                           onTap: () {
                             Navigator.push(

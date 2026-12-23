@@ -66,7 +66,7 @@ final class ShareViewController: UIViewController, UITableViewDataSource, UITabl
   override func viewDidLoad() {
     super.viewDidLoad()
     view.backgroundColor = .systemBackground
-    titleLabel.text = "Отправить в Komet"
+    titleLabel.text = "Отправить в WeckMax"
     titleLabel.font = .preferredFont(forTextStyle: .title2)
     titleLabel.adjustsFontForContentSizeCategory = true
     titleLabel.textAlignment = .center
@@ -111,7 +111,7 @@ final class ShareViewController: UIViewController, UITableViewDataSource, UITabl
     cancelButton.setTitle("Отмена", for: .normal)
     cancelButton.addTarget(self, action: #selector(close), for: .touchUpInside)
     let heading = UILabel()
-    heading.text = "Отправить в Komet"
+    heading.text = "Отправить в WeckMax"
     heading.font = .preferredFont(forTextStyle: .headline)
     heading.textAlignment = .center
     let spacer = UIView()
@@ -492,8 +492,8 @@ final class ShareViewController: UIViewController, UITableViewDataSource, UITabl
       empty.font = .preferredFont(forTextStyle: .body)
       empty.textColor = .secondaryLabel
       empty.text = accounts.isEmpty
-        ? "Откройте Komet один раз, чтобы загрузить ваши аккаунты и чаты. Затем вернитесь к отправке."
-        : selectedAccount?.chats.isEmpty == true ? "В этом аккаунте пока нет доступных чатов. Обновите список в Komet." : "Чаты не найдены"
+        ? "Откройте WeckMax один раз, чтобы загрузить ваши аккаунты и чаты. Затем вернитесь к отправке."
+        : selectedAccount?.chats.isEmpty == true ? "В этом аккаунте пока нет доступных чатов. Обновите список в WeckMax." : "Чаты не найдены"
       tableView.backgroundView = empty
     } else {
       tableView.backgroundView = nil
@@ -587,7 +587,7 @@ final class ShareViewController: UIViewController, UITableViewDataSource, UITabl
     canRetry = false
     pickerStack.isHidden = true
     statusStack.isHidden = false
-    titleLabel.text = "Отправляем в Komet"
+    titleLabel.text = "Отправляем в WeckMax"
     messageLabel.text = "Подключаемся…"
     spinner.startAnimating()
     progressView.progress = 0
@@ -619,7 +619,7 @@ final class ShareViewController: UIViewController, UITableViewDataSource, UITabl
           do {
             try accountStore.updateToken(accountID: outgoing.accountID, previousToken: oldToken, refreshedToken: token)
           } catch {
-            message += "\n\nОткройте Komet, чтобы обновить доступ к аккаунту."
+            message += "\n\nОткройте WeckMax, чтобы обновить доступ к аккаунту."
           }
         }
         var confirmed = outgoing
@@ -631,7 +631,7 @@ final class ShareViewController: UIViewController, UITableViewDataSource, UITabl
       } catch {
         let status = attempted ? "unknown" : "failed"
         let message = attempted
-          ? "Не удалось подтвердить отправку. Проверьте чат в Komet перед повторной отправкой."
+          ? "Не удалось подтвердить отправку. Проверьте чат в WeckMax перед повторной отправкой."
           : error.localizedDescription
         var fallback = outgoing
         fallback.status = status
@@ -651,7 +651,7 @@ final class ShareViewController: UIViewController, UITableViewDataSource, UITabl
     spinner.stopAnimating()
     progressView.isHidden = true
     titleLabel.text = completed ? "Отправлено" : canRetry ? "Не удалось отправить" : "Нужна проверка отправки"
-    messageLabel.text = outgoing.message ?? (completed ? "Вложения отправлены в «\(outgoing.chatTitle)»." : "Проверьте чат в Komet. Вложения сохранены в разделе «Неотправленные»; автоматической повторной отправки не будет.")
+    messageLabel.text = outgoing.message ?? (completed ? "Вложения отправлены в «\(outgoing.chatTitle)»." : "Проверьте чат в WeckMax. Вложения сохранены в разделе «Неотправленные»; автоматической повторной отправки не будет.")
     if !completed && !canRetry {
       messageLabel.text = (messageLabel.text ?? "") + "\n\nАвтоматической повторной отправки не будет."
     }
@@ -681,7 +681,7 @@ final class ShareViewController: UIViewController, UITableViewDataSource, UITabl
   }
 
   private func showPreviousShare(_ share: KometOutgoingShare) {
-    let message = share.message ?? "Предыдущая отправка была прервана. Проверьте чат в Komet перед повторной отправкой."
+    let message = share.message ?? "Предыдущая отправка была прервана. Проверьте чат в WeckMax перед повторной отправкой."
     let alert = UIAlertController(title: share.chatTitle, message: message, preferredStyle: .alert)
     if share.status == "failed" || share.status == "prepared" {
       alert.addAction(UIAlertAction(title: "Повторить отправку", style: .default) { _ in
@@ -707,7 +707,7 @@ final class ShareViewController: UIViewController, UITableViewDataSource, UITabl
   }
 
   private func messageAlert(_ message: String) {
-    let alert = UIAlertController(title: "Komet", message: message, preferredStyle: .alert)
+    let alert = UIAlertController(title: "WeckMax", message: message, preferredStyle: .alert)
     alert.addAction(UIAlertAction(title: "Готово", style: .default))
     present(alert, animated: true)
   }

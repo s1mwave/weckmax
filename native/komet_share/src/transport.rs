@@ -54,7 +54,7 @@ impl FingerprintDigests {
             hex::decode(value)
                 .ok()
                 .filter(|bytes| !bytes.is_empty() && bytes.len() <= 64)
-                .ok_or_else(|| "Обновите данные аккаунта в приложении Komet".to_string())
+                .ok_or_else(|| "Обновите данные аккаунта в приложении WeckMax".to_string())
         };
         Ok([
             decode(&self.signature)?,
@@ -89,7 +89,7 @@ impl Connection {
             .as_deref()
             .map(ProxyConfig::parse)
             .transpose()
-            .map_err(|_| "Проверьте настройки прокси в Komet".to_string())?;
+            .map_err(|_| "Проверьте настройки прокси в WeckMax".to_string())?;
         let mut client = ClientConfig::new(&options.host, options.port);
         client.proxy = proxy.clone();
         client.insecure_tls = options.insecure_tls;
@@ -132,16 +132,16 @@ impl Connection {
             .session
             .connect()
             .await
-            .map_err(|_| "Не удалось подключиться к Komet. Проверьте интернет".to_string())?;
+            .map_err(|_| "Не удалось подключиться к WeckMax. Проверьте интернет".to_string())?;
         let payload = login_payload(input, info.calls_seed)?;
         let response = connection
             .request(opcodes::LOGIN, &payload)
             .await
-            .map_err(|_| "Не удалось войти в Komet. Откройте приложение и повторите".to_string())?;
+            .map_err(|_| "Не удалось войти в WeckMax. Откройте приложение и повторите".to_string())?;
         if !response.ok {
             return Err(server_message(
                 &response.body,
-                "Войдите в аккаунт в приложении Komet",
+                "Войдите в аккаунт в приложении WeckMax",
             ));
         }
         connection.refreshed_token = response

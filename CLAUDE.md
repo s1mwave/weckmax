@@ -4,6 +4,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
+**This is WeckMax, an iOS fork of Komet 0.5.24.** Only the iOS app is rebranded; internal names (`package:komet`, `Komet*` classes, `ru.komet.app/*` method channels, `komet_*` preferences) stay as upstream so its changes merge cleanly. Never rename these, they are wire protocol shared with Komet users: `AreYouKomet?` / `YesImKomet😎` in `call_session.dart` and the `🔐 Komet: …` prefixes in `e2ee_service.dart`. The `komet://` scheme stays because push.komet.pw returns to the app through it. Icons come from `tool/make_weckmax_icons.py`. CI is `build-ios.yml` and `tests.yml`; notes below about Android, stores and S3 releases describe upstream.
+
 Komet is a cross-platform Flutter messaging client (Android, iOS, macOS, Windows, Linux, Web) that communicates via a custom packet-based protocol with MessagePack serialization and Zstd compression.
 
 ## Commands
@@ -64,7 +66,7 @@ as `Флаги запуска: …` and warns about unknown arguments. Add a new
 | `--no-mute`           | `NO_MUTE=true`              | call audio keeps flowing while the mic is shown as muted                |
 | —                     | `KOMET_LOG_LEVEL=…`         | minimum log level: `trace`…`fatal`, `off`                               |
 | —                     | `KOMET_INSTANCE=name`       | separate app copy: own prefs, database, media cache and plugins         |
-| —                     | `KOMET_UPDATE_BASE_URL=…`   | updater manifest base, default `https://cdn.komet.pw`, empty disables   |
+| —                     | `KOMET_UPDATE_BASE_URL=…`   | updater manifest base, empty by default, which disables updates   |
 | —                     | `KOMET_REVIEW_PHONE` + `_PAYLOAD` | Google Play review account, see *Review account*                  |
 | —                     | `is_appstore_build=true`    | App Store build, trimmed by `BuildProfile`                              |
 
@@ -454,7 +456,7 @@ they are 114 MB each, only Google Play consumes them, and they stay on GitHub.
 The in-app updater (`UpdateChecker`) reads that manifest and nothing else; GitHub
 Releases stay as a human-facing mirror. The bucket URL comes from the
 `S3_PUBLIC_BASE_URL` repo variable and is baked into builds as
-`--dart-define=KOMET_UPDATE_BASE_URL`; it defaults to `https://cdn.komet.pw`
+`--dart-define=KOMET_UPDATE_BASE_URL`; upstream defaults to `https://cdn.komet.pw`, WeckMax to empty
 (`lib/core/config/update_config.dart`), so local builds check for updates too.
 An empty URL makes the updater inert. `UpdateInstaller` verifies the downloaded
 APK against the `size` and `sha256` recorded in the manifest.

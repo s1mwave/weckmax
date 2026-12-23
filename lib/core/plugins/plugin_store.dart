@@ -191,7 +191,7 @@ class PluginStore {
       package.files,
     );
     if (isBundledId(package.manifest.id)) {
-      throw const FormatException('Этот id зарезервирован Komet');
+      throw const FormatException('Этот id зарезервирован WeckMax');
     }
     if (!package.manifest.permissions.containsAll(grantedPermissions)) {
       throw const FormatException('Выданы неизвестные разрешения');

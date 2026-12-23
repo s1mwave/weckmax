@@ -92,7 +92,7 @@ fn send(input: Input, progress: Progress) -> Outcome {
     runtime.block_on(async {
         progress(ProgressUpdate {
             phase: "connecting",
-            message: "Подключение к Komet…",
+            message: "Подключение к WeckMax…",
             progress: None,
             sent: 0,
             total: 0,

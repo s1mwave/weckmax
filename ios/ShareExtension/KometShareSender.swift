@@ -47,13 +47,13 @@ final class KometShareSender {
       }
     }
     guard let response = response else {
-      return KometShareSendResult(status: "unknown", message: "Не удалось подтвердить отправку. Проверьте чат в Komet перед повторной отправкой.")
+      return KometShareSendResult(status: "unknown", message: "Не удалось подтвердить отправку. Проверьте чат в WeckMax перед повторной отправкой.")
     }
     defer { komet_share_free(response) }
     guard let data = String(cString: response).data(using: .utf8),
           let payload = try JSONSerialization.jsonObject(with: data) as? [String: Any],
           let status = payload["status"] as? String, ["sent", "failed", "unknown"].contains(status) else {
-      return KometShareSendResult(status: "unknown", message: "Не удалось подтвердить отправку. Проверьте чат в Komet перед повторной отправкой.")
+      return KometShareSendResult(status: "unknown", message: "Не удалось подтвердить отправку. Проверьте чат в WeckMax перед повторной отправкой.")
     }
     return KometShareSendResult(
       status: status, message: payload["message"] as? String ?? "Не удалось подтвердить отправку.",

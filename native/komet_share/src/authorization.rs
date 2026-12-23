@@ -14,7 +14,7 @@ pub struct ShareAuthorization {
 }
 
 pub fn denied() -> String {
-    "Разрешение на отправку изменилось или устарело. Откройте Komet и повторите".into()
+    "Разрешение на отправку изменилось или устарело. Откройте WeckMax и повторите".into()
 }
 
 impl ShareAuthorization {

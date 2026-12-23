@@ -17,7 +17,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This attachment type cannot be encrypted yet. Sending was cancelled.';
 
   @override
-  String get loginTitle => 'Sign in to Komet';
+  String get loginTitle => 'Sign in to WeckMax';
 
   @override
   String get loginSubtitle =>
@@ -1221,7 +1221,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get callTooltipKometHub => 'Komet';
+  String get callTooltipKometHub => 'WeckMax';
 
   @override
   String get callInfoTitle => 'About call';
@@ -1384,7 +1384,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get archiveLockForgotHint =>
-      'The archive passcode can\'t be recovered: if you forget it, you\'ll have to clear Komet\'s data. After five wrong attempts input is blocked for five minutes.';
+      'The archive passcode can\'t be recovered: if you forget it, you\'ll have to clear WeckMax\'s data. After five wrong attempts input is blocked for five minutes.';
 
   @override
   String get callVideoLabel => 'Video';
@@ -1408,7 +1408,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get callMicrophonePermissionDenied =>
-      'Allow Komet to access the microphone in device settings to make calls';
+      'Allow WeckMax to access the microphone in device settings to make calls';
 
   @override
   String get callTooltipMicrophone => 'Microphone';
@@ -1541,7 +1541,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get callInfoNoDataYet => 'Data will appear after connecting…';
 
   @override
-  String get hubTitleMenu => 'Komet';
+  String get hubTitleMenu => 'WeckMax';
 
   @override
   String get hubChatPageTitle => 'Anonymous chat';
@@ -2538,7 +2538,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cloudStorageAboutGroupBody =>
-      'Komet creates a group with nobody in it but you and sends your files there as regular messages. Komet keeps it out of the chat list, folders and the unread counter.';
+      'WeckMax creates a group with nobody in it but you and sends your files there as regular messages. WeckMax keeps it out of the chat list, folders and the unread counter.';
 
   @override
   String cloudStorageAboutNameTitle(String name) {
@@ -2552,7 +2552,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cloudStorageAboutNameBody =>
-      'Komet derives the number in the name from the group\'s id, so it recognizes its own storage and never mistakes another group for it. Rename the group and Komet won\'t find it; delete it and the files go with it.';
+      'WeckMax derives the number in the name from the group\'s id, so it recognizes its own storage and never mistakes another group for it. Rename the group and WeckMax won\'t find it; delete it and the files go with it.';
 
   @override
   String get cloudStorageAboutOtherAppsTitle => 'Other apps can see the group';
@@ -3230,7 +3230,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get webPushIntro =>
-      'Komet has no ordinary push on iOS: Apple issues a notification token only to apps signed with a developer certificate, and a sideloaded build never gets one.\n\nThe way around it is a web app on the Home Screen. MAX\'s own server sends the notifications through Apple, and a separate icon displays them.\n\nThat needs a web session. Komet creates one and approves it itself, from this very device — no phone number or code required.';
+      'WeckMax has no ordinary push on iOS: Apple issues a notification token only to apps signed with a developer certificate, and a sideloaded build never gets one.\n\nThe way around it is a web app on the Home Screen. MAX\'s own server sends the notifications through Apple, and a separate icon displays them.\n\nThat needs a web session. WeckMax creates one and approves it itself, from this very device — no phone number or code required.';
 
   @override
   String get webPushConfirm => 'Continue';
@@ -3252,7 +3252,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get webPushInstallBody =>
-      'Open push.komet.pw in Safari, add it to the Home Screen and launch the icon that appears. Notifications do not work from a browser tab — that is how iOS works.\n\nIn the app, allow notifications, create a subscription and tap \"Open Komet\". The subscription registers itself from there.';
+      'Open push.komet.pw in Safari, add it to the Home Screen and launch the icon that appears. Notifications do not work from a browser tab — that is how iOS works.\n\nIn the app, allow notifications, create a subscription and tap \"Open WeckMax\". The subscription registers itself from there.';
 
   @override
   String get webPushLinkedTitle => 'Notifications connected';
@@ -3284,7 +3284,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get webPushWaitingBody =>
-      'Komet is approving the web session from this device. This usually takes a few seconds.';
+      'WeckMax is approving the web session from this device. This usually takes a few seconds.';
 
   @override
   String get webPushNeedsOnline =>
@@ -3456,13 +3456,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authLimitsServerNote =>
-      'These limits come from the MAX server. Komet has no control over them.';
+      'These limits come from the MAX server. WeckMax has no control over them.';
 
   @override
   String get storageTitle => 'Storage';
 
   @override
-  String get storageTotalCaption => 'Komet takes up on this device';
+  String get storageTotalCaption => 'WeckMax takes up on this device';
 
   @override
   String get storageCategoryPhotos => 'Photos and images';
@@ -3532,7 +3532,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storageLimitHint =>
-      'When the cache outgrows the limit, Komet removes what you haven\'t opened for the longest. Deleted media and messages are never removed by the limit.';
+      'When the cache outgrows the limit, WeckMax removes what you haven\'t opened for the longest. Deleted media and messages are never removed by the limit.';
 
   @override
   String get e2eeTitle => 'End-to-end encryption';
@@ -3594,7 +3594,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String e2eeNeedsKomet(String name) {
-    return '$name needs Komet for this to work.';
+    return '$name needs WeckMax or Komet for this to work.';
   }
 
   @override
@@ -3786,7 +3786,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lockTitle => 'Enter your passcode';
 
   @override
-  String get lockBiometricReason => 'Unlock Komet';
+  String get lockBiometricReason => 'Unlock WeckMax';
 
   @override
   String lockBlocked(String time) {
@@ -3799,7 +3799,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get lockNow => 'Lock Komet';
+  String get lockNow => 'Lock WeckMax';
 
   @override
   String get passcodeTitle => 'Passcode';
@@ -3840,7 +3840,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get passcodeAutoLockHint =>
-      'Lock Komet when you don\'t touch it for a while';
+      'Lock WeckMax when you don\'t touch it for a while';
 
   @override
   String get passcodeAutoLockOff => 'Off';
@@ -3858,7 +3858,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get passcodeDisableMessage =>
-      'Komet will open without asking for the passcode.';
+      'WeckMax will open without asking for the passcode.';
 
   @override
   String get passcodeDisableAction => 'Turn off';
@@ -3871,15 +3871,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get passcodeOnDescription =>
-      'Komet asks for the passcode every time you open it. The lock in the chat list header locks it right away.';
+      'WeckMax asks for the passcode every time you open it. The lock in the chat list header locks it right away.';
 
   @override
   String get passcodeOffDescription =>
-      'Protect your chats: Komet will ask for a passcode every time you open it.';
+      'Protect your chats: WeckMax will ask for a passcode every time you open it.';
 
   @override
   String get passcodeForgotHint =>
-      'If you forget the passcode, you\'ll have to clear Komet\'s data or reinstall it and sign in again. After five wrong attempts input is blocked for five minutes.';
+      'If you forget the passcode, you\'ll have to clear WeckMax\'s data or reinstall it and sign in again. After five wrong attempts input is blocked for five minutes.';
 
   @override
   String get mediaDevicesTitle => 'Camera and microphone';
@@ -5936,7 +5936,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get findUserIdHint => 'Enter a contact ID';
 
   @override
-  String get loginSuccessGreetingWelcome => 'Welcome to Komet!';
+  String get loginSuccessGreetingWelcome => 'Welcome to WeckMax!';
 
   @override
   String get loginSuccessGreetingEmergencyExit =>
@@ -6134,7 +6134,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pluginsScreenInstallUrl => 'Install from URL';
 
   @override
-  String get pluginsScreenBundled => 'Built-in Komet plugin';
+  String get pluginsScreenBundled => 'Built-in WeckMax plugin';
 
   @override
   String pluginsScreenSigned(String fingerprint) {
@@ -7245,7 +7245,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get temporaryPasswordRecoveryInstructions =>
-      'Remove or change this password in MAX before deleting Komet. Do not include it in screenshots or logs.';
+      'Remove or change this password in MAX before deleting WeckMax. Do not include it in screenshots or logs.';
 
   @override
   String get settingsTabCloudStorage => 'Cloud storage';
@@ -7262,7 +7262,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get webPushIntroAppStore =>
-      'MAX\'s server sends ordinary push notifications only to the official MAX app, so Komet receives them through a web app on the Home Screen. MAX\'s own server sends the notifications through Apple, and a separate icon displays them.\n\nThat needs a web session. Komet creates one and approves it itself, from this very device — no phone number or code required.';
+      'MAX\'s server sends ordinary push notifications only to the official MAX app, so WeckMax receives them through a web app on the Home Screen. MAX\'s own server sends the notifications through Apple, and a separate icon displays them.\n\nThat needs a web session. WeckMax creates one and approves it itself, from this very device — no phone number or code required.';
 
   @override
   String get callGroupTitle => 'Group call';
@@ -7390,7 +7390,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String whatsNewBannerTitle(Object version) {
-    return 'Komet updated to $version';
+    return 'WeckMax updated to $version';
   }
 
   @override
@@ -7427,7 +7427,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get login2faRequiredNotKomet =>
-      'This is NOT a Komet error. MAX requires it from everyone.';
+      'This is NOT a WeckMax error. MAX requires it from everyone.';
 
   @override
   String get login2faRequiredRetry => 'Try signing in again';
@@ -7441,7 +7441,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get informerBannerServerNote =>
-      'This is an announcement from the MAX server. It isn\'t related to Komet.';
+      'This is an announcement from the MAX server. It isn\'t related to WeckMax.';
 
   @override
   String get storyReplyHint => 'Reply';

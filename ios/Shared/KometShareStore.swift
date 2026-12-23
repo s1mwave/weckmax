@@ -16,7 +16,7 @@ enum KometShareError: LocalizedError {
   var errorDescription: String? {
     switch self {
     case .unavailableContainer:
-      return "Нет доступа к общему хранилищу Komet. Установите приложение с поддержкой App Groups."
+      return "Нет доступа к общему хранилищу WeckMax. Установите приложение с поддержкой App Groups."
     case .tooManyAttachments:
       return "Можно передать не больше 30 вложений за один раз."
     case .unsupportedAttachment:
@@ -75,7 +75,7 @@ final class KometShareStore {
 
   convenience init() throws {
     let configured = Bundle.main.object(forInfoDictionaryKey: "KometShareAppGroup") as? String
-    let group = configured?.isEmpty == false ? configured! : "group.ru.komet.app"
+    let group = configured?.isEmpty == false ? configured! : "group.ru.weckmax.app"
     guard let container = FileManager.default.containerURL(
       forSecurityApplicationGroupIdentifier: group
     ) else {

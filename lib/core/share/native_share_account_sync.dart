@@ -167,7 +167,7 @@ class NativeShareAccountSync with WidgetsBindingObserver {
     await channel.publish(
       ShareAccountSnapshot(
         accountId: accountId,
-        accountName: name.isEmpty ? 'Komet' : name,
+        accountName: name.isEmpty ? 'WeckMax' : name,
         token: token,
         session: {
           ...options,

@@ -94,7 +94,7 @@ class DebugPreviewsSection extends StatelessWidget {
                 title: 'Баннер от сервера MAX',
                 description:
                     'Тестовое объявление над списком чатов, как приходит '
-                    'от сервера, с подписью «К Komet не относятся»',
+                    'от сервера, с подписью «К WeckMax не относятся»',
                 value: banner?.id == _serverBannerPreview.id,
                 onChanged: (on) =>
                     bannersModule.preview(on ? _serverBannerPreview : null),
@@ -105,7 +105,7 @@ class DebugPreviewsSection extends StatelessWidget {
               builder: (context, version, _) => DevSwitchRow(
                 title: 'Плашка обновления Google Play',
                 description:
-                    'Над списком чатов «Комета обновилась», по нажатию '
+                    'Над списком чатов «WeckMax обновился», по нажатию '
                     'шторка «Что нового». Как после обновления из магазина',
                 value: version != null,
                 onChanged: (on) => WhatsNew.preview(on),

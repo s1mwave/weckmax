@@ -17,7 +17,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Этот тип вложения пока нельзя зашифровать. Отправка отменена.';
 
   @override
-  String get loginTitle => 'Войдите в Komet';
+  String get loginTitle => 'Войдите в WeckMax';
 
   @override
   String get loginSubtitle =>
@@ -167,7 +167,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get codeConfirmation2faWarning =>
-      'По умолчанию код приходит в МАХ. Если код не приходит по SMS - не заходите в Komet/MAX 30 минут, и попробуйте заново.';
+      'По умолчанию код приходит в МАХ. Если код не приходит по SMS - не заходите в WeckMax/MAX 30 минут, и попробуйте заново.';
 
   @override
   String get proxySettingsTitle => 'Прокси';
@@ -866,7 +866,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get devicesTitle => 'Устройства';
 
   @override
-  String get devicesPromoTitle => 'Устройства в Komet';
+  String get devicesPromoTitle => 'Устройства в WeckMax';
 
   @override
   String get devicesPromoSubtitle => 'Кто имеет доступ к вашему аккаунту?';
@@ -1225,7 +1225,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get callTooltipKometHub => 'Komet';
+  String get callTooltipKometHub => 'WeckMax';
 
   @override
   String get callInfoTitle => 'О звонке';
@@ -1387,7 +1387,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get archiveLockForgotHint =>
-      'Пароль архива не восстановить: если забудете его, придётся очистить данные Komet. После пяти неверных попыток ввод блокируется на пять минут.';
+      'Пароль архива не восстановить: если забудете его, придётся очистить данные WeckMax. После пяти неверных попыток ввод блокируется на пять минут.';
 
   @override
   String get callVideoLabel => 'Видео';
@@ -1411,7 +1411,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get callMicrophonePermissionDenied =>
-      'Для звонка разрешите Komet доступ к микрофону в настройках устройства';
+      'Для звонка разрешите WeckMax доступ к микрофону в настройках устройства';
 
   @override
   String get callTooltipMicrophone => 'Микрофон';
@@ -1544,7 +1544,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get callInfoNoDataYet => 'Данные появятся после соединения…';
 
   @override
-  String get hubTitleMenu => 'Komet';
+  String get hubTitleMenu => 'WeckMax';
 
   @override
   String get hubChatPageTitle => 'Анонимный чат';
@@ -2549,7 +2549,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cloudStorageAboutGroupBody =>
-      'Komet создаёт группу, в которой кроме вас никого нет, и отправляет туда файлы обычными сообщениями. В списке чатов, папках и счётчике непрочитанных Komet её не показывает.';
+      'WeckMax создаёт группу, в которой кроме вас никого нет, и отправляет туда файлы обычными сообщениями. В списке чатов, папках и счётчике непрочитанных WeckMax её не показывает.';
 
   @override
   String cloudStorageAboutNameTitle(String name) {
@@ -2563,7 +2563,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cloudStorageAboutNameBody =>
-      'Число в имени Komet вычисляет из id группы. Так он узнаёт своё хранилище и не путает его с чужими группами. Если переименовать группу, Komet перестанет её находить, а если удалить, файлы пропадут вместе с ней.';
+      'Число в имени WeckMax вычисляет из id группы. Так он узнаёт своё хранилище и не путает его с чужими группами. Если переименовать группу, WeckMax перестанет её находить, а если удалить, файлы пропадут вместе с ней.';
 
   @override
   String get cloudStorageAboutOtherAppsTitle =>
@@ -3245,7 +3245,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get webPushIntro =>
-      'На iOS у Комета нет обычных пушей: Apple выдаёт токен уведомлений только приложениям, подписанным сертификатом разработчика, а sideload-сборка такого не получает.\n\nОбход — веб-приложение на экране «Домой». Уведомления шлёт сам сервер MAX через Apple, а показывает их отдельная иконка.\n\nДля этого нужна веб-сессия. Комет создаст её и подтвердит сам, с этого же устройства — вводить номер и код не придётся.';
+      'На iOS у WeckMax нет обычных пушей: Apple выдаёт токен уведомлений только приложениям, подписанным сертификатом разработчика, а sideload-сборка такого не получает.\n\nОбход — веб-приложение на экране «Домой». Уведомления шлёт сам сервер MAX через Apple, а показывает их отдельная иконка.\n\nДля этого нужна веб-сессия. Комет создаст её и подтвердит сам, с этого же устройства — вводить номер и код не придётся.';
 
   @override
   String get webPushConfirm => 'Продолжить';
@@ -3299,7 +3299,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get webPushWaitingBody =>
-      'Комет подтверждает вход веб-сессии с этого устройства. Обычно занимает несколько секунд.';
+      'WeckMax подтверждает вход веб-сессии с этого устройства. Обычно занимает несколько секунд.';
 
   @override
   String get webPushNeedsOnline =>
@@ -3474,13 +3474,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get authLimitsServerNote =>
-      'Это ограничения от сервера MAX. Komet на них не влияет.';
+      'Это ограничения от сервера MAX. WeckMax на них не влияет.';
 
   @override
   String get storageTitle => 'Память';
 
   @override
-  String get storageTotalCaption => 'Komet занимает на устройстве';
+  String get storageTotalCaption => 'WeckMax занимает на устройстве';
 
   @override
   String get storageCategoryPhotos => 'Фото и картинки';
@@ -3549,7 +3549,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get storageLimitHint =>
-      'Когда кэш перерастает лимит, Komet удаляет то, что дольше всего не открывали. Удалённые медиа и сообщения лимит не трогает.';
+      'Когда кэш перерастает лимит, WeckMax удаляет то, что дольше всего не открывали. Удалённые медиа и сообщения лимит не трогает.';
 
   @override
   String get e2eeTitle => 'Сквозное шифрование';
@@ -3611,7 +3611,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String e2eeNeedsKomet(String name) {
-    return 'Чтобы это работало, $name должен пользоваться Komet.';
+    return 'Чтобы это работало, $name должен пользоваться WeckMax или Komet.';
   }
 
   @override
@@ -3805,7 +3805,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get lockTitle => 'Введите код-пароль';
 
   @override
-  String get lockBiometricReason => 'Разблокируйте Komet';
+  String get lockBiometricReason => 'Разблокируйте WeckMax';
 
   @override
   String lockBlocked(String time) {
@@ -3818,7 +3818,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get lockNow => 'Заблокировать Komet';
+  String get lockNow => 'Заблокировать WeckMax';
 
   @override
   String get passcodeTitle => 'Код-пароль';
@@ -3858,7 +3858,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get passcodeAutoLockHint =>
-      'Блокировать Komet, если им не пользоваться';
+      'Блокировать WeckMax, если им не пользоваться';
 
   @override
   String get passcodeAutoLockOff => 'Выключена';
@@ -3876,7 +3876,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get passcodeDisableMessage =>
-      'Komet будет открываться без кода-пароля.';
+      'WeckMax будет открываться без кода-пароля.';
 
   @override
   String get passcodeDisableAction => 'Выключить';
@@ -3889,15 +3889,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get passcodeOnDescription =>
-      'Komet спрашивает код при каждом входе. Замок в шапке списка чатов закрывает его сразу.';
+      'WeckMax спрашивает код при каждом входе. Замок в шапке списка чатов закрывает его сразу.';
 
   @override
   String get passcodeOffDescription =>
-      'Защитите переписку: Komet будет спрашивать код при каждом входе.';
+      'Защитите переписку: WeckMax будет спрашивать код при каждом входе.';
 
   @override
   String get passcodeForgotHint =>
-      'Если забудете код, придётся очистить данные Komet или переустановить его и войти заново. После пяти неверных попыток ввод блокируется на пять минут.';
+      'Если забудете код, придётся очистить данные WeckMax или переустановить его и войти заново. После пяти неверных попыток ввод блокируется на пять минут.';
 
   @override
   String get mediaDevicesTitle => 'Камера и микрофон';
@@ -5978,7 +5978,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get findUserIdHint => 'Введите ID контакта';
 
   @override
-  String get loginSuccessGreetingWelcome => 'Добро пожаловать в Komet!';
+  String get loginSuccessGreetingWelcome => 'Добро пожаловать в WeckMax!';
 
   @override
   String get loginSuccessGreetingEmergencyExit =>
@@ -6181,7 +6181,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pluginsScreenInstallUrl => 'Установить по URL';
 
   @override
-  String get pluginsScreenBundled => 'Встроенный плагин Komet';
+  String get pluginsScreenBundled => 'Встроенный плагин WeckMax';
 
   @override
   String pluginsScreenSigned(String fingerprint) {
@@ -7298,7 +7298,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get temporaryPasswordRecoveryInstructions =>
-      'Снимите или смените этот пароль в MAX перед удалением Komet. Не отправляйте его на скриншотах или в логах.';
+      'Снимите или смените этот пароль в MAX перед удалением WeckMax. Не отправляйте его на скриншотах или в логах.';
 
   @override
   String get settingsTabCloudStorage => 'Облачное хранилище';
@@ -7315,7 +7315,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get webPushIntroAppStore =>
-      'Обычные пуши сервер MAX шлёт только официальному приложению MAX, поэтому Комет получает их через веб-приложение на экране «Домой». Уведомления шлёт сам сервер MAX через Apple, а показывает их отдельная иконка.\n\nДля этого нужна веб-сессия. Комет создаст её и подтвердит сам, с этого же устройства — вводить номер и код не придётся.';
+      'Обычные пуши сервер MAX шлёт только официальному приложению MAX, поэтому WeckMax получает их через веб-приложение на экране «Домой». Уведомления шлёт сам сервер MAX через Apple, а показывает их отдельная иконка.\n\nДля этого нужна веб-сессия. Комет создаст её и подтвердит сам, с этого же устройства — вводить номер и код не придётся.';
 
   @override
   String get callGroupTitle => 'Групповой звонок';
@@ -7443,7 +7443,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String whatsNewBannerTitle(Object version) {
-    return 'Комета обновилась до $version';
+    return 'WeckMax обновился до $version';
   }
 
   @override
@@ -7480,7 +7480,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get login2faRequiredNotKomet =>
-      'Это ошибка НЕ ОТ Komet. Это обязательство от МАХ, всем.';
+      'Это ошибка НЕ ОТ WeckMax. Это обязательство от МАХ, всем.';
 
   @override
   String get login2faRequiredRetry => 'Попробовать войти снова';
@@ -7494,7 +7494,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get informerBannerServerNote =>
-      'Это объявления от сервера МАХ. К Komet не относятся.';
+      'Это объявления от сервера МАХ. К WeckMax не относятся.';
 
   @override
   String get storyReplyHint => 'Ответить';

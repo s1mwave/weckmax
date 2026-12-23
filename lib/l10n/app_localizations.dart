@@ -113,7 +113,7 @@ abstract class AppLocalizations {
   /// No description provided for @loginTitle.
   ///
   /// In en, this message translates to:
-  /// **'Sign in to Komet'**
+  /// **'Sign in to WeckMax'**
   String get loginTitle;
 
   /// No description provided for @loginSubtitle.
@@ -2387,7 +2387,7 @@ abstract class AppLocalizations {
   /// No description provided for @callTooltipKometHub.
   ///
   /// In en, this message translates to:
-  /// **'Komet'**
+  /// **'WeckMax'**
   String get callTooltipKometHub;
 
   /// No description provided for @callInfoTitle.
@@ -2693,7 +2693,7 @@ abstract class AppLocalizations {
   /// No description provided for @archiveLockForgotHint.
   ///
   /// In en, this message translates to:
-  /// **'The archive passcode can\'t be recovered: if you forget it, you\'ll have to clear Komet\'s data. After five wrong attempts input is blocked for five minutes.'**
+  /// **'The archive passcode can\'t be recovered: if you forget it, you\'ll have to clear WeckMax\'s data. After five wrong attempts input is blocked for five minutes.'**
   String get archiveLockForgotHint;
 
   /// No description provided for @callVideoLabel.
@@ -2735,7 +2735,7 @@ abstract class AppLocalizations {
   /// No description provided for @callMicrophonePermissionDenied.
   ///
   /// In en, this message translates to:
-  /// **'Allow Komet to access the microphone in device settings to make calls'**
+  /// **'Allow WeckMax to access the microphone in device settings to make calls'**
   String get callMicrophonePermissionDenied;
 
   /// No description provided for @callTooltipMicrophone.
@@ -2987,7 +2987,7 @@ abstract class AppLocalizations {
   /// No description provided for @hubTitleMenu.
   ///
   /// In en, this message translates to:
-  /// **'Komet'**
+  /// **'WeckMax'**
   String get hubTitleMenu;
 
   /// No description provided for @hubChatPageTitle.
@@ -4853,7 +4853,7 @@ abstract class AppLocalizations {
   /// No description provided for @cloudStorageAboutGroupBody.
   ///
   /// In en, this message translates to:
-  /// **'Komet creates a group with nobody in it but you and sends your files there as regular messages. Komet keeps it out of the chat list, folders and the unread counter.'**
+  /// **'WeckMax creates a group with nobody in it but you and sends your files there as regular messages. WeckMax keeps it out of the chat list, folders and the unread counter.'**
   String get cloudStorageAboutGroupBody;
 
   /// No description provided for @cloudStorageAboutNameTitle.
@@ -4871,7 +4871,7 @@ abstract class AppLocalizations {
   /// No description provided for @cloudStorageAboutNameBody.
   ///
   /// In en, this message translates to:
-  /// **'Komet derives the number in the name from the group\'s id, so it recognizes its own storage and never mistakes another group for it. Rename the group and Komet won\'t find it; delete it and the files go with it.'**
+  /// **'WeckMax derives the number in the name from the group\'s id, so it recognizes its own storage and never mistakes another group for it. Rename the group and WeckMax won\'t find it; delete it and the files go with it.'**
   String get cloudStorageAboutNameBody;
 
   /// No description provided for @cloudStorageAboutOtherAppsTitle.
@@ -6113,7 +6113,7 @@ abstract class AppLocalizations {
   /// No description provided for @webPushIntro.
   ///
   /// In en, this message translates to:
-  /// **'Komet has no ordinary push on iOS: Apple issues a notification token only to apps signed with a developer certificate, and a sideloaded build never gets one.\n\nThe way around it is a web app on the Home Screen. MAX\'s own server sends the notifications through Apple, and a separate icon displays them.\n\nThat needs a web session. Komet creates one and approves it itself, from this very device — no phone number or code required.'**
+  /// **'WeckMax has no ordinary push on iOS: Apple issues a notification token only to apps signed with a developer certificate, and a sideloaded build never gets one.\n\nThe way around it is a web app on the Home Screen. MAX\'s own server sends the notifications through Apple, and a separate icon displays them.\n\nThat needs a web session. WeckMax creates one and approves it itself, from this very device — no phone number or code required.'**
   String get webPushIntro;
 
   /// No description provided for @webPushConfirm.
@@ -6149,7 +6149,7 @@ abstract class AppLocalizations {
   /// No description provided for @webPushInstallBody.
   ///
   /// In en, this message translates to:
-  /// **'Open push.komet.pw in Safari, add it to the Home Screen and launch the icon that appears. Notifications do not work from a browser tab — that is how iOS works.\n\nIn the app, allow notifications, create a subscription and tap \"Open Komet\". The subscription registers itself from there.'**
+  /// **'Open push.komet.pw in Safari, add it to the Home Screen and launch the icon that appears. Notifications do not work from a browser tab — that is how iOS works.\n\nIn the app, allow notifications, create a subscription and tap \"Open WeckMax\". The subscription registers itself from there.'**
   String get webPushInstallBody;
 
   /// No description provided for @webPushLinkedTitle.
@@ -6203,7 +6203,7 @@ abstract class AppLocalizations {
   /// No description provided for @webPushWaitingBody.
   ///
   /// In en, this message translates to:
-  /// **'Komet is approving the web session from this device. This usually takes a few seconds.'**
+  /// **'WeckMax is approving the web session from this device. This usually takes a few seconds.'**
   String get webPushWaitingBody;
 
   /// No description provided for @webPushNeedsOnline.
@@ -6485,7 +6485,7 @@ abstract class AppLocalizations {
   /// No description provided for @authLimitsServerNote.
   ///
   /// In en, this message translates to:
-  /// **'These limits come from the MAX server. Komet has no control over them.'**
+  /// **'These limits come from the MAX server. WeckMax has no control over them.'**
   String get authLimitsServerNote;
 
   /// No description provided for @storageTitle.
@@ -6497,7 +6497,7 @@ abstract class AppLocalizations {
   /// No description provided for @storageTotalCaption.
   ///
   /// In en, this message translates to:
-  /// **'Komet takes up on this device'**
+  /// **'WeckMax takes up on this device'**
   String get storageTotalCaption;
 
   /// No description provided for @storageCategoryPhotos.
@@ -6623,7 +6623,7 @@ abstract class AppLocalizations {
   /// No description provided for @storageLimitHint.
   ///
   /// In en, this message translates to:
-  /// **'When the cache outgrows the limit, Komet removes what you haven\'t opened for the longest. Deleted media and messages are never removed by the limit.'**
+  /// **'When the cache outgrows the limit, WeckMax removes what you haven\'t opened for the longest. Deleted media and messages are never removed by the limit.'**
   String get storageLimitHint;
 
   /// No description provided for @e2eeTitle.
@@ -6725,7 +6725,7 @@ abstract class AppLocalizations {
   /// No description provided for @e2eeNeedsKomet.
   ///
   /// In en, this message translates to:
-  /// **'{name} needs Komet for this to work.'**
+  /// **'{name} needs WeckMax or Komet for this to work.'**
   String e2eeNeedsKomet(String name);
 
   /// No description provided for @e2eeOfferSent.
@@ -7043,7 +7043,7 @@ abstract class AppLocalizations {
   /// No description provided for @lockBiometricReason.
   ///
   /// In en, this message translates to:
-  /// **'Unlock Komet'**
+  /// **'Unlock WeckMax'**
   String get lockBiometricReason;
 
   /// No description provided for @lockBlocked.
@@ -7061,7 +7061,7 @@ abstract class AppLocalizations {
   /// No description provided for @lockNow.
   ///
   /// In en, this message translates to:
-  /// **'Lock Komet'**
+  /// **'Lock WeckMax'**
   String get lockNow;
 
   /// No description provided for @passcodeTitle.
@@ -7139,7 +7139,7 @@ abstract class AppLocalizations {
   /// No description provided for @passcodeAutoLockHint.
   ///
   /// In en, this message translates to:
-  /// **'Lock Komet when you don\'t touch it for a while'**
+  /// **'Lock WeckMax when you don\'t touch it for a while'**
   String get passcodeAutoLockHint;
 
   /// No description provided for @passcodeAutoLockOff.
@@ -7169,7 +7169,7 @@ abstract class AppLocalizations {
   /// No description provided for @passcodeDisableMessage.
   ///
   /// In en, this message translates to:
-  /// **'Komet will open without asking for the passcode.'**
+  /// **'WeckMax will open without asking for the passcode.'**
   String get passcodeDisableMessage;
 
   /// No description provided for @passcodeDisableAction.
@@ -7193,19 +7193,19 @@ abstract class AppLocalizations {
   /// No description provided for @passcodeOnDescription.
   ///
   /// In en, this message translates to:
-  /// **'Komet asks for the passcode every time you open it. The lock in the chat list header locks it right away.'**
+  /// **'WeckMax asks for the passcode every time you open it. The lock in the chat list header locks it right away.'**
   String get passcodeOnDescription;
 
   /// No description provided for @passcodeOffDescription.
   ///
   /// In en, this message translates to:
-  /// **'Protect your chats: Komet will ask for a passcode every time you open it.'**
+  /// **'Protect your chats: WeckMax will ask for a passcode every time you open it.'**
   String get passcodeOffDescription;
 
   /// No description provided for @passcodeForgotHint.
   ///
   /// In en, this message translates to:
-  /// **'If you forget the passcode, you\'ll have to clear Komet\'s data or reinstall it and sign in again. After five wrong attempts input is blocked for five minutes.'**
+  /// **'If you forget the passcode, you\'ll have to clear WeckMax\'s data or reinstall it and sign in again. After five wrong attempts input is blocked for five minutes.'**
   String get passcodeForgotHint;
 
   /// No description provided for @mediaDevicesTitle.
@@ -10721,7 +10721,7 @@ abstract class AppLocalizations {
   /// No description provided for @loginSuccessGreetingWelcome.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Komet!'**
+  /// **'Welcome to WeckMax!'**
   String get loginSuccessGreetingWelcome;
 
   /// No description provided for @loginSuccessGreetingEmergencyExit.
@@ -11015,7 +11015,7 @@ abstract class AppLocalizations {
   /// No description provided for @pluginsScreenBundled.
   ///
   /// In en, this message translates to:
-  /// **'Built-in Komet plugin'**
+  /// **'Built-in WeckMax plugin'**
   String get pluginsScreenBundled;
 
   /// No description provided for @pluginsScreenSigned.
@@ -12875,7 +12875,7 @@ abstract class AppLocalizations {
   /// No description provided for @temporaryPasswordRecoveryInstructions.
   ///
   /// In en, this message translates to:
-  /// **'Remove or change this password in MAX before deleting Komet. Do not include it in screenshots or logs.'**
+  /// **'Remove or change this password in MAX before deleting WeckMax. Do not include it in screenshots or logs.'**
   String get temporaryPasswordRecoveryInstructions;
 
   /// No description provided for @settingsTabCloudStorage.
@@ -12905,7 +12905,7 @@ abstract class AppLocalizations {
   /// No description provided for @webPushIntroAppStore.
   ///
   /// In en, this message translates to:
-  /// **'MAX\'s server sends ordinary push notifications only to the official MAX app, so Komet receives them through a web app on the Home Screen. MAX\'s own server sends the notifications through Apple, and a separate icon displays them.\n\nThat needs a web session. Komet creates one and approves it itself, from this very device — no phone number or code required.'**
+  /// **'MAX\'s server sends ordinary push notifications only to the official MAX app, so WeckMax receives them through a web app on the Home Screen. MAX\'s own server sends the notifications through Apple, and a separate icon displays them.\n\nThat needs a web session. WeckMax creates one and approves it itself, from this very device — no phone number or code required.'**
   String get webPushIntroAppStore;
 
   /// No description provided for @callGroupTitle.
@@ -13145,7 +13145,7 @@ abstract class AppLocalizations {
   /// No description provided for @whatsNewBannerTitle.
   ///
   /// In en, this message translates to:
-  /// **'Komet updated to {version}'**
+  /// **'WeckMax updated to {version}'**
   String whatsNewBannerTitle(Object version);
 
   /// No description provided for @whatsNewBannerSubtitle.
@@ -13205,7 +13205,7 @@ abstract class AppLocalizations {
   /// No description provided for @login2faRequiredNotKomet.
   ///
   /// In en, this message translates to:
-  /// **'This is NOT a Komet error. MAX requires it from everyone.'**
+  /// **'This is NOT a WeckMax error. MAX requires it from everyone.'**
   String get login2faRequiredNotKomet;
 
   /// No description provided for @login2faRequiredRetry.
@@ -13229,7 +13229,7 @@ abstract class AppLocalizations {
   /// No description provided for @informerBannerServerNote.
   ///
   /// In en, this message translates to:
-  /// **'This is an announcement from the MAX server. It isn\'t related to Komet.'**
+  /// **'This is an announcement from the MAX server. It isn\'t related to WeckMax.'**
   String get informerBannerServerNote;
 
   /// No description provided for @storyReplyHint.

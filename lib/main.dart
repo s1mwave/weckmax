@@ -430,7 +430,7 @@ class KometApp extends StatefulWidget {
 
 class KometAppState extends State<KometApp>
     with WidgetsBindingObserver, TickerProviderStateMixin {
-  static const _fallbackSeed = Color(0xFFC1C4FF);
+  static const _fallbackSeed = Color(0xFF7C3AED);
 
   final GlobalKey _captureBoundaryKey = GlobalKey();
   OverlayEntry? _revealEntry;
@@ -1162,7 +1162,7 @@ class KometAppState extends State<KometApp>
             _rebuildThemesIfNeeded(lightScheme, darkScheme);
 
             return MaterialApp(
-              title: 'Komet',
+              title: 'WeckMax',
               debugShowCheckedModeBanner: false,
               locale: _locale,
               themeMode: _effectiveThemeMode,

@@ -70,8 +70,8 @@ private final class KometShareKeychain: KometShareCredentialStorage {
 
   private func error(_ status: OSStatus) -> NSError {
     let message = status == errSecItemNotFound
-      ? "Откройте Komet один раз, чтобы обновить список чатов и доступ к аккаунту."
-      : "Не удалось получить доступ к аккаунту Komet. Проверьте поддержку общей группы Keychain в подписи приложения."
+      ? "Откройте WeckMax один раз, чтобы обновить список чатов и доступ к аккаунту."
+      : "Не удалось получить доступ к аккаунту WeckMax. Проверьте поддержку общей группы Keychain в подписи приложения."
     return NSError(domain: NSOSStatusErrorDomain, code: Int(status), userInfo: [NSLocalizedDescriptionKey: message])
   }
 }
@@ -82,7 +82,7 @@ final class KometShareAccounts {
   private let credentialStore: KometShareCredentialStorage
 
   convenience init() throws {
-    let group = Bundle.main.object(forInfoDictionaryKey: "KometShareAppGroup") as? String ?? "group.ru.komet.app"
+    let group = Bundle.main.object(forInfoDictionaryKey: "KometShareAppGroup") as? String ?? "group.ru.weckmax.app"
     guard let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) else {
       throw KometShareError.unavailableContainer
     }
@@ -130,7 +130,7 @@ final class KometShareAccounts {
         && (existing?["session"] as? NSDictionary)?.isEqual(to: session) == true
       let epoch = permissions == oldPermissions && sameCredentials ? previous?.policyEpoch ?? UUID().uuidString : UUID().uuidString
       var saved = accounts.filter { $0.id != id }
-      let name = arguments["accountName"] as? String ?? "Komet"
+      let name = arguments["accountName"] as? String ?? "WeckMax"
       saved.insert(KometShareAccount(id: id, name: name, chats: chats, policyEpoch: epoch, updatedAtMillis: Int64(Date().timeIntervalSince1970 * 1000)), at: 0)
       try writeAccounts(saved)
     }
@@ -148,7 +148,7 @@ final class KometShareAccounts {
             Int64(Date().timeIntervalSince1970 * 1000) >= updated,
             Int64(Date().timeIntervalSince1970 * 1000) - updated <= 300_000 else {
         throw NSError(domain: "KometShare", code: 1, userInfo: [
-          NSLocalizedDescriptionKey: "Этот чат недоступен для отправки. Обновите список чатов в Komet."
+          NSLocalizedDescriptionKey: "Этот чат недоступен для отправки. Обновите список чатов в WeckMax."
         ])
       }
       var credentials = try readCredentials(accountID: accountID)
