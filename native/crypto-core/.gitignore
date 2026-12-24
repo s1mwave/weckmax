@@ -1,0 +1,15 @@
+build/
+.DS_Store
+flutter/komet_crypto/.dart_tool/
+flutter/komet_crypto/build/
+flutter/komet_crypto/pubspec.lock
+flutter/komet_crypto/example/
+
+# артефакты Gradle/NDK от сборки плагина
+flutter/komet_crypto/android/.cxx/
+flutter/komet_crypto/android/build/
+flutter/komet_crypto/android/.gradle/
+flutter/komet_crypto/.flutter-plugins*
+flutter/komet_crypto/ios/Pods/
+flutter/komet_crypto/macos/Pods/
+flutter/komet_crypto/*/Flutter/ephemeral/

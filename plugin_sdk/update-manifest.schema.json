@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/KometTeam/Komet/main/plugin_sdk/update-manifest.schema.json",
+  "$id": "https://raw.githubusercontent.com/s1mwave/weckmax/main/plugin_sdk/update-manifest.schema.json",
   "title": "Komet plugin update manifest",
   "description": "JSON по адресу updateUrl из manifest.json. Описание полей — PLUGINS.md.",
   "type": "object",

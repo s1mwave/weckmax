@@ -50,7 +50,7 @@ const Set<String> _ordinarySchemes = {
   'mailto',
   'tel',
   'geo',
-  'komet',
+  'weckmax',
   'max',
 };
 

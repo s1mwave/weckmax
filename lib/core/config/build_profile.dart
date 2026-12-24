@@ -50,7 +50,7 @@ abstract final class BuildProfile {
   /// people, which App Review treats as working around their privacy.
   static const bool stealthPresence = !isAppStoreBuild;
 
-  /// The `komet://export-logs` link, an undocumented entry point.
+  /// The `weckmax://export-logs` link, an undocumented entry point.
   static const bool logExportLink = !isAppStoreBuild;
 
   // Pure versions of the gates above. dart-define values are fixed at

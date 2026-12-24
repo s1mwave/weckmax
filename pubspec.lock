@@ -748,11 +748,9 @@ packages:
   flutter_webrtc:
     dependency: "direct main"
     description:
-      path: "."
-      ref: "8fcca4e41c6f4e736fb1b48dc8d86638ff01c9bf"
-      resolved-ref: "8fcca4e41c6f4e736fb1b48dc8d86638ff01c9bf"
-      url: "https://github.com/KometTeam/flutter-webrtc.git"
-    source: git
+      path: "third_party/flutter_webrtc"
+      relative: true
+    source: path
     version: "1.5.2"
   freezed_annotation:
     dependency: transitive
@@ -1023,10 +1021,9 @@ packages:
   kolibri:
     dependency: "direct main"
     description:
-      name: kolibri
-      sha256: d33e509b6995dbf86f5b51dbb8f41ed479dd37a4d38ceb0918ed36765af75896
-      url: "https://pub.dev"
-    source: hosted
+      path: "third_party/kolibri"
+      relative: true
+    source: path
     version: "0.1.7"
   komet_crypto:
     dependency: "direct main"

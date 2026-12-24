@@ -26,7 +26,7 @@ bool leavesWebView(String? scheme) {
 }
 
 // #***! свои схемы ловим внутри, системе не отдаём
-const Set<String> _appSchemes = {'komet', 'max'};
+const Set<String> _appSchemes = {'weckmax', 'max'};
 
 bool linkStaysInApp(String url) {
   final scheme = Uri.tryParse(url.trim())?.scheme.toLowerCase() ?? '';

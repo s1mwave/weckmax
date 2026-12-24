@@ -67,7 +67,7 @@
 			<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>komet</string>
+				<string>weckmax</string>
 				<string>max</string>
 			</array>
 		</dict>

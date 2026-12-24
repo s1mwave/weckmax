@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WeckMax Уведомления</title>
+<meta name="description" content="Push-уведомления для WeckMax на iPhone и iPad. Ставится на экран «Домой», работает без App Store и без Apple Developer аккаунта.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="WeckMax Пуши">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#15130E" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F2E9" media="(prefers-color-scheme: light)">
+<link rel="preload" href="fonts/unbounded-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<main>
+  <header>
+    <img src="icons/icon-192.png" alt="">
+    <div>
+      <h1>WeckMax Уведомления</h1>
+      <p>Пуши для WeckMax на iPhone и iPad</p>
+    </div>
+  </header>
+
+  <section class="card" id="unsupported" hidden>
+    <h2 class="warn">Браузер не умеет push</h2>
+    <p>Нужен Safari на iOS 16.4 или новее. На более старых версиях web push не существует.</p>
+  </section>
+
+  <section class="card" id="install" hidden>
+    <div class="step">Шаг 1 из 4</div>
+    <h2>Добавьте на экран «Домой»</h2>
+    <p>iOS разрешает уведомления только установленным веб-приложениям. Из вкладки Safari это не работает.</p>
+    <ol>
+      <li>Кнопка «Поделиться» внизу экрана</li>
+      <li>«На экран „Домой“»</li>
+      <li>Откройте появившуюся иконку</li>
+    </ol>
+    <p>Страница продолжится сама, когда вы откроете её оттуда.</p>
+  </section>
+
+  <section class="card" id="permission" hidden>
+    <div class="step">Шаг 2 из 4</div>
+    <h2>Разрешите уведомления</h2>
+    <p>iOS спросит один раз. Если отказать, вернуть разрешение получится только удалив иконку и добавив её заново.</p>
+    <button id="btn-permission">Разрешить</button>
+  </section>
+
+  <section class="card" id="subscribe" hidden>
+    <div class="step">Шаг 3 из 4</div>
+    <h2>Создайте подписку</h2>
+    <p>Отдельная кнопка не для красоты: Safari разрешает создавать подписку только сразу по нажатию, а системный диалог с разрешением этот момент уже израсходовал.</p>
+    <button id="btn-subscribe">Подписаться на уведомления</button>
+  </section>
+
+  <section class="card" id="denied" hidden>
+    <h2 class="warn">Уведомления запрещены</h2>
+    <p>iOS не даёт спросить повторно. Удалите иконку с экрана «Домой», добавьте заново и разрешите уведомления.</p>
+  </section>
+
+  <section class="card" id="link" hidden>
+    <div class="step">Шаг 4 из 4</div>
+    <h2>Свяжите с WeckMax</h2>
+    <p>WeckMax получит адрес подписки и зарегистрирует его на сервере. Ключи от аккаунта сюда не передаются — страница вообще не знает, кто вы.</p>
+    <button id="btn-link">Открыть WeckMax</button>
+    <button class="ghost" id="btn-copy">Скопировать ссылку вручную</button>
+    <code id="link-preview" hidden></code>
+  </section>
+
+  <section class="card" id="failed" hidden>
+    <h2 class="warn">Что-то пошло не так</h2>
+    <p>Шаг не завершился. Ниже — что именно сломалось.</p>
+    <code id="error-detail"></code>
+    <button class="ghost" id="btn-retry">Попробовать снова</button>
+  </section>
+
+  <section class="card" id="ready" hidden>
+    <div class="done">Уведомления подключены</div>
+    <p style="margin-top:14px">Эту страницу больше открывать не нужно. Она будет принимать пуши в фоне, пока иконка остаётся на экране «Домой».</p>
+    <button class="ghost" id="btn-test">Показать тестовое уведомление</button>
+    <button class="ghost" id="btn-relink">Связать заново</button>
+  </section>
+
+  <footer>
+    Не удаляйте иконку — вместе с ней пропадут уведомления.<br>
+    <a href="https://github.com/s1mwave/weckmax">Исходники</a>
+  </footer>
+</main>
+<script src="app.js?v=5"></script>
+</body>
+</html>

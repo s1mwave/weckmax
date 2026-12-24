@@ -1,0 +1,64 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: make test
+      - run: make aggregate
+      - run: make asan
+      - run: make vectors && git diff --exit-code tests/vectors/v2.json
+
+  cmake:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: cmake -S . -B build/cmake -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build/cmake --config Release
+      - run: ctest --test-dir build/cmake -C Release --output-on-failure
+
+  fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update && sudo apt-get install -y clang
+      - run: make fuzz FUZZ_SECONDS=120
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "ndk;28.2.13676358"
+      - run: tools/build-android.sh
+        env:
+          ANDROID_SDK_ROOT: ${{ env.ANDROID_HOME }}
+
+  flutter:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.44.3
+          channel: stable
+      - run: make shared
+      - run: flutter pub get
+        working-directory: flutter/komet_crypto
+      - run: flutter analyze
+        working-directory: flutter/komet_crypto
+      - run: flutter test
+        working-directory: flutter/komet_crypto

@@ -170,8 +170,7 @@ dependencies = [
 
 [[package]]
 name = "kolibri-net"
-version = "0.1.2"
-source = "git+https://github.com/KometTeam/kolibri?tag=dart-v0.1.4#a6cdce9e0e75d33aa0c398988d3b45e25c8908ab"
+version = "0.1.4"
 dependencies = [
  "base64",
  "lz4_flex",

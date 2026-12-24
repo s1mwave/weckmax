@@ -8,7 +8,7 @@ license = "MIT"
 crate-type = ["staticlib", "rlib"]
 
 [dependencies]
-kolibri-net = { git = "https://github.com/KometTeam/kolibri", tag = "dart-v0.1.4", default-features = false, features = ["transport", "json"] }
+kolibri-net = { path = "../../third_party/kolibri/kolibri-net", default-features = false, features = ["transport", "json"] }
 tokio = { version = "1", features = ["rt-multi-thread", "time", "macros"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

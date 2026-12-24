@@ -143,16 +143,11 @@ PCAPdroid_*.txt
 
 # Локальные рабочие файлы и эксперименты (не для репозитория)
 PR_FullStack.md
-docs/
+/docs/
 maxmint/
 maxtun/
 turnprobe/
 test/live_server_probe_test.dart
 
-# local kolibri development: point the plugin at third_party/kolibri and the
-# Rust core at third_party/kolibri/kolibri-net instead of the published ones
-pubspec_overrides.yaml
-.cargo/
-third_party/kolibri/
 
 komet_debug_*.zip

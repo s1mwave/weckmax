@@ -30,7 +30,7 @@ hello/
 
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/KometTeam/Komet/main/plugin_sdk/manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/s1mwave/weckmax/main/plugin_sdk/manifest.schema.json",
   "schemaVersion": 1,
   "id": "com.example.hello",
   "name": "Hello",
@@ -279,7 +279,7 @@ dart run tool/kinet_sign.dart verify hello-signed.kinet
 
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/KometTeam/Komet/main/plugin_sdk/update-manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/s1mwave/weckmax/main/plugin_sdk/update-manifest.schema.json",
   "version": "1.1.0",
   "packageUrl": "hello-1.1.0.kinet",
   "size": 2048,

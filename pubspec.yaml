@@ -34,10 +34,9 @@ dependencies:
     sdk: flutter
   intl: any
 
-  # Rust networking core (kolibri) — FFI plugin, replaces the Dart transport.
-  # Published from the KometTeam/kolibri repo; the native core is compiled at
-  # app build time and pulled from that repo by git tag.
-  kolibri: ^0.1.7
+  # Rust networking core, vendored with its native crate.
+  kolibri:
+    path: third_party/kolibri
 
   # Пробрасывается только ради RustStreamSink: kolibri 0.1.7 не отдаёт isPwa и
   # headerUserAgent через openSessionWithWireLog, а веб-хэндшейку они нужны, так
@@ -45,9 +44,7 @@ dependencies:
   flutter_rust_bridge: 2.12.0
 
   # Message-encryption core (C over monocypher): legacy passphrase scheme and
-  # v2 end-to-end encryption. KometTeam/crypto-core is a git submodule at
-  # native/crypto-core, so the version is pinned by the submodule commit;
-  # run `git submodule update --init --recursive` after cloning.
+  # v2 end-to-end encryption, vendored in native/crypto-core.
   komet_crypto:
     path: native/crypto-core/flutter/komet_crypto
 
@@ -100,9 +97,7 @@ dependencies:
   flutter_local_notifications: ^22.0.1
   flutter_inappwebview: 6.2.0-beta.3
   flutter_webrtc:
-    git:
-      url: https://github.com/KometTeam/flutter-webrtc.git
-      ref: 8fcca4e41c6f4e736fb1b48dc8d86638ff01c9bf
+    path: third_party/flutter_webrtc
   record: ^6.0.0
   opus_dart: ^3.0.1
   opus_flutter_android: ^3.0.1

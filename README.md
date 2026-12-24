@@ -11,7 +11,8 @@
 - своё имя, иконка и основной цвет;
 - свой Bundle ID `ru.weckmax.app` и App Group `group.ru.weckmax.app`, поэтому ставится рядом с Komet;
 - отключена проверка обновлений с сервера Komet;
-- в CI оставлены только тесты и сборка iOS.
+- в CI оставлены только тесты и сборка iOS;
+- свои копии библиотек (`third_party`, `native`), сайт уведомлений (`push-site`) и документы: для сборки и работы серверы и репозитории Komet не нужны.
 
 Сквозное шифрование и распознавание собеседника в звонках совместимы с Komet.
 
@@ -22,12 +23,15 @@ GitHub → Actions → **WeckMax IPA** → Run workflow. Готовые файл
 Локально на macOS:
 
 ```console
-$ git submodule update --init --recursive
 $ flutter pub get
 $ flutter build ios --release --no-codesign
 ```
 
 Иконки пересобираются командой `python tool/make_weckmax_icons.py` (нужен Pillow).
+
+## Документы
+
+[Конфиденциальность](PRIVACY.md) · [Условия](TERMS.md) · [Сторонний код](third_party/README.md)
 
 ## Лицензия
 

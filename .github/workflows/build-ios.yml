@@ -14,15 +14,13 @@ on:
       - 'scripts/sign_ios_appstore.py'
       - 'native/komet_share/**'
       - 'native/komet_tlottie/**'
-      - 'native/crypto-core'
       - 'native/crypto-core/**'
       - 'ios/**'
       - 'pubspec.yaml'
       - 'pubspec.lock'
-      - '.gitmodules'
+      - 'third_party/**'
       - '.github/workflows/build-ios.yml'
       - '.github/actions/setup-rust/**'
-      - '.github/actions/pin-kolibri-crates/**'
   pull_request:
     paths:
       - 'lib/**'
@@ -32,15 +30,13 @@ on:
       - 'scripts/sign_ios_appstore.py'
       - 'native/komet_share/**'
       - 'native/komet_tlottie/**'
-      - 'native/crypto-core'
       - 'native/crypto-core/**'
       - 'ios/**'
       - 'pubspec.yaml'
       - 'pubspec.lock'
-      - '.gitmodules'
+      - 'third_party/**'
       - '.github/workflows/build-ios.yml'
       - '.github/actions/setup-rust/**'
-      - '.github/actions/pin-kolibri-crates/**'
 
 env:
   FLUTTER_VERSION: '3.47.0'
@@ -52,8 +48,6 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v3
-        with:
-          submodules: recursive
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -110,9 +104,6 @@ jobs:
           test/share_recipient_eligibility_test.dart
           test/account_token_store_test.dart
           test/per_chat_json_store_test.dart
-
-      - name: Pin kolibri crates
-        uses: ./.github/actions/pin-kolibri-crates
 
       - name: Build iOS (no codesign)
         run: |

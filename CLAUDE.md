@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-**This is WeckMax, an iOS fork of Komet 0.5.24.** Only the iOS app is rebranded; internal names (`package:komet`, `Komet*` classes, `ru.komet.app/*` method channels, `komet_*` preferences) stay as upstream so its changes merge cleanly. Never rename these, they are wire protocol shared with Komet users: `AreYouKomet?` / `YesImKomet😎` in `call_session.dart` and the `🔐 Komet: …` prefixes in `e2ee_service.dart`. The `komet://` scheme stays because push.komet.pw returns to the app through it. Icons come from `tool/make_weckmax_icons.py`. CI is `build-ios.yml` and `tests.yml`; notes below about Android, stores and S3 releases describe upstream.
+**This is WeckMax, an iOS fork of Komet 0.5.24.** Only the iOS app is rebranded; internal names (`package:komet`, `Komet*` classes, `ru.komet.app/*` method channels, `komet_*` preferences) stay as upstream so its changes merge cleanly. Never rename these, they are wire protocol shared with Komet users: `AreYouKomet?` / `YesImKomet😎` in `call_session.dart` and the `🔐 Komet: …` prefixes in `e2ee_service.dart`. The app scheme is `weckmax://`. **Nothing may depend on Komet servers or repositories**: `kolibri`, `flutter_webrtc` and `crypto-core` are vendored (see `third_party/README.md`), and the notification site lives in `push-site/`. Icons come from `tool/make_weckmax_icons.py`. CI is `build-ios.yml` and `tests.yml`; notes below about Android, stores and S3 releases describe upstream.
 
 Komet is a cross-platform Flutter messaging client (Android, iOS, macOS, Windows, Linux, Web) that communicates via a custom packet-based protocol with MessagePack serialization and Zstd compression.
 
@@ -87,10 +87,7 @@ builds take the dart-define: `flutter run --dart-define=KOMET_DEBUG=true`.
 
 ## Message encryption core
 
-`komet_crypto` is a `dart:ffi` plugin over a C core. `KometTeam/crypto-core` is a **git
-submodule** at `native/crypto-core`, and the plugin is a path dependency inside it, so the
-version is pinned by the submodule commit. After cloning: `git submodule update --init --recursive`.
-Every CI workflow already checks out with `submodules: recursive`.
+`komet_crypto` is a `dart:ffi` plugin over a C core, vendored in `native/crypto-core`.
 
 The C core is the single implementation shared with Komet-Android (which points at a checkout via
 `komet.crypto.dir`) — protocol and byte formats live in that repo's `docs/PROTOCOL.md`, never
@@ -211,16 +208,8 @@ focus only after the keyboard has stayed closed for 250 ms, so a single zero-ins
 
 ## WebRTC plugin fork
 
-`flutter_webrtc` comes from the public fork `KometTeam/flutter-webrtc` (upstream v1.5.2 + patches),
-a git dependency pinned by commit in `dependencies` in `pubspec.yaml` — nothing else depends on the
-plugin, so it needs no `dependency_overrides`, and a fresh clone builds without any token. To change
-the plugin, commit in the fork, push, and bump the `ref` (then `flutter pub get` to refresh
-`pubspec.lock`). The fork's `main` is protected against force-push and deletion, because pub clones
-the fork and a commit no branch reaches is missing from a fresh clone (`Could not find a file named
-"pubspec.yaml"`), while runs with a warm pub cache keep passing and hide it. CI caches pub
-(`cache: true`), so the `git-pins` job in `tests.yml` runs `tool/check_git_pins.sh`: it mirrors
-every git dependency of `pubspec.lock` the way pub does and fails when the `resolved-ref` is in no
-branch or tag. The patches:
+`flutter_webrtc` is vendored in `third_party/flutter_webrtc` (upstream v1.5.2 + patches). Edit it in
+place. The patches:
 
 - desktop camera open/close and `getStats` run on background threads — libwebrtc does both through
   `Thread::BlockingCall` on its worker thread, and on Linux the window is drawn on the platform
