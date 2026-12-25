@@ -1,46 +1,50 @@
-<img src="assets/komet_icon.png" width="100" alt="WeckMax">
+<p align="center">
+  <img src=".github/images/banner-plus.png" alt="WeckMax+: нечиталка по чатам, лента удалённых и заметки о людях">
+</p>
 
-**WeckMax+** (ветка `plus`) — отдельная версия WeckMax: ставится рядом с основной (`ru.weckmax.plus`), ссылки приложения `weckmaxplus://`.
+<p align="center">
+  <a href="https://github.com/s1mwave/weckmax/actions/workflows/build-ios.yml?query=branch%3Aplus"><img src="https://github.com/s1mwave/weckmax/actions/workflows/build-ios.yml/badge.svg?branch=plus" alt="Сборка IPA"></a>
+  <a href="https://github.com/s1mwave/weckmax/actions/workflows/tests.yml?query=branch%3Aplus"><img src="https://github.com/s1mwave/weckmax/actions/workflows/tests.yml/badge.svg?branch=plus" alt="Тесты"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-BE185D" alt="Лицензия GPL-3.0"></a>
+</p>
 
-Чего нет в основной:
+WeckMax+ — отдельная версия [WeckMax](https://github.com/s1mwave/weckmax/tree/main), неофициального клиента MAX для iPhone. Ставится рядом с обычной: у неё своя иконка, вход и настройки.
 
-- «Нечиталка» отдельно для каждого чата: профиль чата → меню → «Нечиталка»;
-- лента удалённых сообщений из всех чатов: настройки → WeckMax → «Удалённые сообщения»;
-- личные заметки о людях: профиль → меню → «Добавить заметку».
+> [!WARNING]
+> Проект неофициальный и не связан с разработчиками MAX. За сторонний клиент аккаунт могут заблокировать, поэтому не входите с основного номера.
 
-# WeckMax
+## Чего нет в обычной версии
 
-Неофициальный iOS-клиент мессенджера MAX. Изменённая версия (форк) [Komet](https://github.com/KometTeam/Komet) 0.5.24, тег `v0.5.0-dev.24`, коммит `c74caa8`. Изменения внесены в декабре 2026 года.
+| Возможность | Где найти |
+|:--|:--|
+| **Нечиталка по чатам.** Скрывайте или показывайте прочтение отдельно для каждого чата. | Профиль чата → «⋮» → «Нечиталка» |
+| **Лента удалённых.** Удалённые собеседниками сообщения из всех чатов в одном списке. | Настройки → WeckMax → «Удалённые сообщения» |
+| **Заметки о людях.** Видны только вам и хранятся на телефоне. | Профиль → «⋮» → «Добавить заметку» |
 
-Проект не связан ни с командой Komet, ни с разработчиками MAX. Об ошибках форка не пишите авторам Komet.
+Остальное — как в [обычной версии](https://github.com/s1mwave/weckmax/tree/main#возможности).
 
-## Отличия от Komet
+## Установка
 
-- своё имя, иконка и основной цвет;
-- свой Bundle ID `ru.weckmax.plus` и App Group `group.ru.weckmax.plus`, поэтому ставится рядом с Komet;
-- отключена проверка обновлений с сервера Komet;
-- в CI оставлены только тесты и сборка iOS;
-- свои копии библиотек (`third_party`, `native`), сайт уведомлений (`push-site`) и документы: для сборки и работы серверы и репозитории Komet не нужны.
+1. Откройте [успешные сборки WeckMax+](https://github.com/s1mwave/weckmax/actions/workflows/build-ios.yml?query=branch%3Aplus+is%3Asuccess) и выберите верхнюю.
+2. Внизу страницы, в разделе **Artifacts**, скачайте `weckmax-plus-ios-pseudosigned`. Нужен вход в GitHub, файлы хранятся 30 дней.
+3. Распакуйте ZIP и подпишите IPA своим сертификатом, например в ESign. `ShareExtension` не удаляйте.
 
-Сквозное шифрование и распознавание собеседника в звонках совместимы с Komet.
+Уведомления настраиваются из приложения через [страницу WeckMax+](https://s1mwave.github.io/weckmax/plus/). Нужна iOS 16.4 или новее.
 
-## Сборка
+<details>
+<summary>Для разработчиков</summary>
 
-GitHub → Actions → **WeckMax IPA** → Run workflow. Готовые файлы лежат в артефактах `weckmax-ios-unsigned` и `weckmax-ios-pseudosigned`. IPA нужно подписать своим сертификатом. Подробности о подписи и меню «Поделиться» — в [ios/SHARING.md](ios/SHARING.md).
+- Bundle ID `ru.weckmax.plus`, App Group `group.ru.weckmax.plus`, ссылки `weckmaxplus://`.
+- Сборка на GitHub: Actions → **WeckMax IPA** → Run workflow → ветка `plus`.
+- Сборка на Mac: `flutter pub get`, затем `flutter build ios --release --no-codesign`.
+- Страницы уведомлений публикуются только из ветки `main`.
 
-Локально на macOS:
+</details>
 
-```console
-$ flutter pub get
-$ flutter build ios --release --no-codesign
-```
+## Происхождение и лицензия
 
-Иконки пересобираются командой `python tool/make_weckmax_icons.py` (нужен Pillow).
+WeckMax+ — изменённая версия (форк) [Komet](https://github.com/KometTeam/Komet) 0.5.24, коммит `c74caa8`. Изменения внесены в декабре 2026 года. Об ошибках WeckMax+ не пишите авторам Komet, [сообщайте здесь](https://github.com/s1mwave/weckmax/issues/new/choose).
 
-## Документы
+Код распространяется по лицензии [GPL-3.0](LICENSE). Если передаёте IPA другим людям, дайте им и исходный код этой версии.
 
 [Конфиденциальность](PRIVACY.md) · [Условия](TERMS.md) · [Сторонний код](third_party/README.md)
-
-## Лицензия
-
-[GPL-3.0](LICENSE), как и у Komet. При передаче IPA другим людям нужно дать им и исходный код этой версии.
