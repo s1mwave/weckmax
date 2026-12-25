@@ -25,9 +25,10 @@ WeckMax+ — отдельная версия [WeckMax](https://github.com/s1mwav
 
 ## Установка
 
-1. Откройте [успешные сборки WeckMax+](https://github.com/s1mwave/weckmax/actions/workflows/build-ios.yml?query=branch%3Aplus+is%3Asuccess) и выберите верхнюю.
-2. Внизу страницы, в разделе **Artifacts**, скачайте `weckmax-plus-ios-pseudosigned`. Нужен вход в GitHub, файлы хранятся 30 дней.
-3. Распакуйте ZIP и подпишите IPA своим сертификатом, например в ESign. `ShareExtension` не удаляйте.
+1. Скачайте [**WeckMax+ 0.5.24**](https://github.com/s1mwave/weckmax/releases/download/plus-v0.5.24/WeckMax-Plus-0.5.24.ipa), [описание версии](https://github.com/s1mwave/weckmax/releases/tag/plus-v0.5.24).
+2. Подпишите IPA своим сертификатом, например в ESign, и установите. `ShareExtension` не удаляйте.
+
+Нужна iOS 15 или новее. Версия предварительная: на iPhone её ещё не проверяли.
 
 Уведомления настраиваются из приложения через [страницу WeckMax+](https://s1mwave.github.io/weckmax/plus/). Нужна iOS 16.4 или новее.
 
