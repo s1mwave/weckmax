@@ -1,0 +1,31 @@
+name: Ошибка
+description: Что-то не работает или работает не так
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Не прикладывайте логи, номера телефонов и чужую переписку. В логах бывает токен входа.
+  - type: dropdown
+    id: version
+    attributes:
+      label: Версия
+      options: [WeckMax, WeckMax+]
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Устройство и iOS
+      placeholder: iPhone 15, iOS 18.2
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Что вы делали и что произошло
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Что должно было произойти

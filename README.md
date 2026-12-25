@@ -1,38 +1,99 @@
-<img src="assets/komet_icon.png" width="100" alt="WeckMax">
+<p align="center">
+  <img src=".github/images/banner.png" alt="WeckMax: неофициальный клиент MAX для iPhone">
+</p>
 
-# WeckMax
+<p align="center">
+  <a href="https://github.com/s1mwave/weckmax/actions/workflows/build-ios.yml?query=branch%3Amain"><img src="https://github.com/s1mwave/weckmax/actions/workflows/build-ios.yml/badge.svg?branch=main" alt="Сборка IPA"></a>
+  <a href="https://github.com/s1mwave/weckmax/actions/workflows/tests.yml?query=branch%3Amain"><img src="https://github.com/s1mwave/weckmax/actions/workflows/tests.yml/badge.svg?branch=main" alt="Тесты"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-7C3AED" alt="Лицензия GPL-3.0"></a>
+</p>
 
-Неофициальный iOS-клиент мессенджера MAX. Изменённая версия (форк) [Komet](https://github.com/KometTeam/Komet) 0.5.24, тег `v0.5.0-dev.24`, коммит `c74caa8`. Изменения внесены в декабре 2026 года.
+<p align="center">
+  <a href="#две-версии">Версии</a> ·
+  <a href="#возможности">Возможности</a> ·
+  <a href="#установка">Установка</a> ·
+  <a href="#уведомления">Уведомления</a> ·
+  <a href="#сборка-из-исходников">Сборка</a>
+</p>
 
-Проект не связан ни с командой Komet, ни с разработчиками MAX. Об ошибках форка не пишите авторам Komet.
+WeckMax — клиент мессенджера MAX с открытым кодом. Без рекламы, сбора статистики и собственного сервера: приложение работает с MAX напрямую.
 
-## Отличия от Komet
+> [!WARNING]
+> Проект неофициальный и не связан с разработчиками MAX. За сторонний клиент аккаунт могут заблокировать, поэтому не входите с основного номера.
 
-- своё имя, иконка и основной цвет;
-- свой Bundle ID `ru.weckmax.app` и App Group `group.ru.weckmax.app`, поэтому ставится рядом с Komet;
-- отключена проверка обновлений с сервера Komet;
-- в CI оставлены только тесты и сборка iOS;
-- свои копии библиотек (`third_party`, `native`), сайт уведомлений (`push-site`) и документы: для сборки и работы серверы и репозитории Komet не нужны.
+## Две версии
 
-Сквозное шифрование и распознавание собеседника в звонках совместимы с Komet.
+Их можно поставить одновременно: у каждой своя иконка, вход и настройки.
 
-## Сборка
+| | <img src=".github/images/weckmax.png" width="72" alt=""><br>WeckMax | <img src=".github/images/weckmax-plus.png" width="72" alt=""><br>WeckMax+ |
+|:--|:-:|:-:|
+| Всё из раздела «Возможности» | ✅ | ✅ |
+| Нечиталка отдельно для каждого чата | — | ✅ |
+| Лента удалённых сообщений из всех чатов | — | ✅ |
+| Личные заметки о людях | — | ✅ |
+| Ветка | [`main`](https://github.com/s1mwave/weckmax/tree/main) | [`plus`](https://github.com/s1mwave/weckmax/tree/plus) |
+| Файлы IPA | [Сборки](https://github.com/s1mwave/weckmax/actions/workflows/build-ios.yml?query=branch%3Amain+is%3Asuccess) | [Сборки](https://github.com/s1mwave/weckmax/actions/workflows/build-ios.yml?query=branch%3Aplus+is%3Asuccess) |
 
-GitHub → Actions → **WeckMax IPA** → Run workflow. Готовые файлы лежат в артефактах `weckmax-ios-unsigned` и `weckmax-ios-pseudosigned`. IPA нужно подписать своим сертификатом. Подробности о подписи и меню «Поделиться» — в [ios/SHARING.md](ios/SHARING.md).
+## Возможности
 
-Локально на macOS:
+- **Нечиталка.** Собеседник не видит, что вы прочитали сообщение, пока вы не ответите.
+- **Удалённые и изменённые сообщения.** Можно сохранять то, что собеседник удалил, и смотреть историю правок.
+- **Истории без следа.** Автор не видит вас среди зрителей, если вы не реагируете и не отвечаете.
+- **Сквозное шифрование.** Включается в отдельном чате, у собеседника должен быть WeckMax или Komet.
+- **Несколько аккаунтов**, папки, прокси и свои обои.
+- **Меню «Поделиться».** Фото, файлы и ссылки уходят в чат, не открывая приложение.
+- **Плагины.** Свои команды для чатов на JavaScript, [документация](PLUGINS.md).
+
+## Установка
+
+1. Откройте сборки нужной версии в [таблице](#две-версии) и выберите верхнюю.
+2. Внизу страницы, в разделе **Artifacts**, скачайте файл с окончанием `-pseudosigned`. Нужен вход в GitHub, файлы хранятся 30 дней.
+3. Распакуйте ZIP и подпишите IPA своим сертификатом, например в ESign.
+4. Не удаляйте `ShareExtension`: без него не будет меню «Поделиться».
+
+Подробности о подписи — в [ios/SHARING.md](ios/SHARING.md).
+
+## Уведомления
+
+Обычные push-уведомления MAX в приложении не работают. Вместо них есть страница, которую добавляют на экран «Домой». Нужна iOS 16.4 или новее. Начните с настройки уведомлений в самом приложении: оно подскажет шаги и откроет нужную страницу.
+
+- WeckMax: [s1mwave.github.io/weckmax](https://s1mwave.github.io/weckmax/)
+- WeckMax+: [s1mwave.github.io/weckmax/plus](https://s1mwave.github.io/weckmax/plus/)
+
+## Сборка из исходников
+
+**На GitHub:** Actions → **WeckMax IPA** → Run workflow.
+
+**На Mac** нужны Flutter, Rust и Xcode:
 
 ```console
 $ flutter pub get
 $ flutter build ios --release --no-codesign
 ```
 
-Иконки пересобираются командой `python tool/make_weckmax_icons.py` (нужен Pillow).
+<details>
+<summary>Что где лежит</summary>
 
-## Документы
+| Папка | Содержимое |
+|:--|:--|
+| `lib` | приложение на Flutter |
+| `ios` | проект Xcode и расширение «Поделиться» |
+| `native`, `third_party` | шифрование, стикеры, протокол и звонки |
+| `push-site` | страницы уведомлений |
+| `plugin_sdk` | типы и схемы для плагинов |
+| `test` | тесты |
+| `tool` | служебные скрипты, в том числе иконки и обложки |
+
+</details>
+
+## Помощь проекту
+
+Нашли ошибку — [расскажите о ней](https://github.com/s1mwave/weckmax/issues/new/choose). Не прикладывайте логи, номера телефонов и чужую переписку: в логах бывает токен входа.
+
+## Происхождение и лицензия
+
+WeckMax — изменённая версия (форк) [Komet](https://github.com/KometTeam/Komet) 0.5.24, коммит `c74caa8`. Изменения внесены в декабре 2026 года: свои имя, иконки и идентификаторы, своя страница уведомлений, без проверки обновлений Komet. Библиотеки лежат в этом репозитории, поэтому серверы Komet не нужны. Об ошибках WeckMax не пишите авторам Komet.
+
+Код распространяется по лицензии [GPL-3.0](LICENSE). Если передаёте IPA другим людям, дайте им и исходный код этой версии.
 
 [Конфиденциальность](PRIVACY.md) · [Условия](TERMS.md) · [Сторонний код](third_party/README.md)
-
-## Лицензия
-
-[GPL-3.0](LICENSE), как и у Komet. При передаче IPA другим людям нужно дать им и исходный код этой версии.

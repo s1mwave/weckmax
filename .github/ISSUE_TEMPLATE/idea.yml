@@ -1,0 +1,10 @@
+name: Идея
+description: Предложить новую возможность
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Чего не хватает и зачем
+    validations:
+      required: true
