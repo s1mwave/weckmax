@@ -32,7 +32,7 @@ WeckMax — клиент мессенджера MAX с открытым кодо
 | Лента удалённых сообщений из всех чатов | — | ✅ |
 | Личные заметки о людях | — | ✅ |
 | Ветка | [`main`](https://github.com/s1mwave/weckmax/tree/main) | [`plus`](https://github.com/s1mwave/weckmax/tree/plus) |
-| Файлы IPA | [Сборки](https://github.com/s1mwave/weckmax/actions/workflows/build-ios.yml?query=branch%3Amain+is%3Asuccess) | [Сборки](https://github.com/s1mwave/weckmax/actions/workflows/build-ios.yml?query=branch%3Aplus+is%3Asuccess) |
+| Скачать | [**IPA 0.5.24**](https://github.com/s1mwave/weckmax/releases/download/v0.5.24/WeckMax-0.5.24.ipa) | [**IPA 0.5.24**](https://github.com/s1mwave/weckmax/releases/download/plus-v0.5.24/WeckMax-Plus-0.5.24.ipa) |
 
 ## Возможности
 
@@ -46,10 +46,11 @@ WeckMax — клиент мессенджера MAX с открытым кодо
 
 ## Установка
 
-1. Откройте сборки нужной версии в [таблице](#две-версии) и выберите верхнюю.
-2. Внизу страницы, в разделе **Artifacts**, скачайте файл с окончанием `-pseudosigned`. Нужен вход в GitHub, файлы хранятся 30 дней.
-3. Распакуйте ZIP и подпишите IPA своим сертификатом, например в ESign.
-4. Не удаляйте `ShareExtension`: без него не будет меню «Поделиться».
+1. Скачайте IPA нужной версии из [таблицы](#две-версии) или со страницы [Releases](https://github.com/s1mwave/weckmax/releases).
+2. Подпишите его своим сертификатом, например в ESign, и установите.
+3. Не удаляйте `ShareExtension`: без него не будет меню «Поделиться».
+
+Нужна iOS 15 или новее. Версии предварительные: на iPhone их ещё не проверяли.
 
 Подробности о подписи — в [ios/SHARING.md](ios/SHARING.md).
 
@@ -62,7 +63,9 @@ WeckMax — клиент мессенджера MAX с открытым кодо
 
 ## Сборка из исходников
 
-**На GitHub:** Actions → **WeckMax IPA** → Run workflow.
+**На GitHub:** Actions → **WeckMax IPA** → Run workflow. Файлы появятся внизу страницы сборки, в разделе **Artifacts**, и хранятся 30 дней.
+
+Чтобы выпустить релиз, поставьте на собранный коммит тег `v…` или `plus-v…` и добавьте в `main` описание `.github/releases/<тег>.md`.
 
 **На Mac** нужны Flutter, Rust и Xcode:
 
