@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/releases/**'
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Publish missing releases
+        run: |
+          set -euo pipefail
+          for notes in .github/releases/*.md; do
+            tag=$(basename "$notes" .md)
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "$tag already published"
+              continue
+            fi
+            commit=$(git rev-parse "refs/tags/$tag^{commit}")
+            case "$tag" in
+              plus-v*) app='WeckMax+'; file="WeckMax-Plus-${tag#plus-v}.ipa"; artifact=weckmax-plus-ios-pseudosigned ;;
+              v*) app='WeckMax'; file="WeckMax-${tag#v}.ipa"; artifact=weckmax-ios-pseudosigned ;;
+              *) echo "Unknown tag $tag"; exit 1 ;;
+            esac
+            run=$(gh run list --workflow build-ios.yml --commit "$commit" --event push --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+            test -n "$run" || { echo "No successful build for $tag"; exit 1; }
+            dir=$(mktemp -d)
+            gh run download "$run" --name "$artifact" --dir "$dir"
+            mv "$dir"/*.ipa "$dir/$file"
+            unzip -tq "$dir/$file"
+            sum=$(sha256sum "$dir/$file" | cut -d' ' -f1)
+            { cat "$notes"; printf '\nСборка: https://github.com/%s/actions/runs/%s, коммит %s\n\nSHA-256: `%s`\n' "$GH_REPO" "$run" "$commit" "$sum"; } > "$dir/notes.md"
+            gh release create "$tag" "$dir/$file" --verify-tag --prerelease --title "$app ${tag##*v}" --notes-file "$dir/notes.md"
+          done
