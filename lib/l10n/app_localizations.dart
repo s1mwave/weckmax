@@ -6149,7 +6149,7 @@ abstract class AppLocalizations {
   /// No description provided for @webPushInstallBody.
   ///
   /// In en, this message translates to:
-  /// **'Open s1mwave.github.io/weckmax in Safari, add it to the Home Screen and launch the icon that appears. Notifications do not work from a browser tab — that is how iOS works.\n\nIn the app, allow notifications, create a subscription and tap \"Open WeckMax\". The subscription registers itself from there.'**
+  /// **'Open s1mwave.github.io/weckmax/plus in Safari, add it to the Home Screen and launch the icon that appears. Notifications do not work from a browser tab — that is how iOS works.\n\nIn the app, allow notifications, create a subscription and tap \"Open WeckMax+\". The subscription registers itself from there.'**
   String get webPushInstallBody;
 
   /// No description provided for @webPushLinkedTitle.

@@ -3252,7 +3252,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get webPushInstallBody =>
-      'Open s1mwave.github.io/weckmax in Safari, add it to the Home Screen and launch the icon that appears. Notifications do not work from a browser tab — that is how iOS works.\n\nIn the app, allow notifications, create a subscription and tap \"Open WeckMax\". The subscription registers itself from there.';
+      'Open s1mwave.github.io/weckmax/plus in Safari, add it to the Home Screen and launch the icon that appears. Notifications do not work from a browser tab — that is how iOS works.\n\nIn the app, allow notifications, create a subscription and tap \"Open WeckMax+\". The subscription registers itself from there.';
 
   @override
   String get webPushLinkedTitle => 'Notifications connected';
