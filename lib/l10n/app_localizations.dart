@@ -13345,6 +13345,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t show the stories'**
   String get storyShowFailed;
+
+  /// No description provided for @chatAntiReadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Anti read'**
+  String get chatAntiReadTitle;
+
+  /// No description provided for @chatAntiReadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Whether the other side sees that you have read this chat'**
+  String get chatAntiReadHint;
+
+  /// No description provided for @chatAntiReadInherit.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as in settings'**
+  String get chatAntiReadInherit;
+
+  /// No description provided for @chatAntiReadOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide that I read messages'**
+  String get chatAntiReadOn;
+
+  /// No description provided for @chatAntiReadOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Show that I read messages'**
+  String get chatAntiReadOff;
+
+  /// No description provided for @peerNoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get peerNoteTitle;
+
+  /// No description provided for @peerNoteAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note'**
+  String get peerNoteAdd;
+
+  /// No description provided for @peerNoteEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit note'**
+  String get peerNoteEdit;
+
+  /// No description provided for @peerNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What should you remember about this person?'**
+  String get peerNoteHint;
+
+  /// No description provided for @peerNotePrivacyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored on this device, only you can see it'**
+  String get peerNotePrivacyHint;
+
+  /// No description provided for @peerNoteDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete note'**
+  String get peerNoteDelete;
+
+  /// No description provided for @deletedFeedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted messages'**
+  String get deletedFeedTitle;
+
+  /// No description provided for @deletedFeedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages others deleted, from all chats'**
+  String get deletedFeedSubtitle;
+
+  /// No description provided for @deletedFeedEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep deleted messages'**
+  String get deletedFeedEnable;
+
+  /// No description provided for @deletedFeedEnableSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'While this is off, deleted messages are erased and do not appear here'**
+  String get deletedFeedEnableSubtitle;
+
+  /// No description provided for @deletedFeedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has been deleted yet'**
+  String get deletedFeedEmpty;
+
+  /// No description provided for @deletedFeedEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only messages the app received before they were deleted appear here'**
+  String get deletedFeedEmptyHint;
+
+  /// No description provided for @deletedFeedEncrypted.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted message'**
+  String get deletedFeedEncrypted;
 }
 
 class _AppLocalizationsDelegate

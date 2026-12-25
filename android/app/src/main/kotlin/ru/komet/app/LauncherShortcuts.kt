@@ -54,7 +54,7 @@ object LauncherShortcuts {
     private fun routeIntent(ctx: Context, route: String): Intent =
         LaunchIntents.app(ctx)
             .setAction(Intent.ACTION_VIEW)
-            .setData(Uri.parse("weckmax://max.ru/$route"))
+            .setData(Uri.parse("weckmaxplus://max.ru/$route"))
             .addFlags(
                 Intent.FLAG_ACTIVITY_NEW_TASK or
                     Intent.FLAG_ACTIVITY_SINGLE_TOP or

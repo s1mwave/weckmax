@@ -7500,4 +7500,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storyShowFailed => 'Couldn\'t show the stories';
+
+  @override
+  String get chatAntiReadTitle => 'Anti read';
+
+  @override
+  String get chatAntiReadHint =>
+      'Whether the other side sees that you have read this chat';
+
+  @override
+  String get chatAntiReadInherit => 'Same as in settings';
+
+  @override
+  String get chatAntiReadOn => 'Hide that I read messages';
+
+  @override
+  String get chatAntiReadOff => 'Show that I read messages';
+
+  @override
+  String get peerNoteTitle => 'Note';
+
+  @override
+  String get peerNoteAdd => 'Add note';
+
+  @override
+  String get peerNoteEdit => 'Edit note';
+
+  @override
+  String get peerNoteHint => 'What should you remember about this person?';
+
+  @override
+  String get peerNotePrivacyHint =>
+      'Stored on this device, only you can see it';
+
+  @override
+  String get peerNoteDelete => 'Delete note';
+
+  @override
+  String get deletedFeedTitle => 'Deleted messages';
+
+  @override
+  String get deletedFeedSubtitle => 'Messages others deleted, from all chats';
+
+  @override
+  String get deletedFeedEnable => 'Keep deleted messages';
+
+  @override
+  String get deletedFeedEnableSubtitle =>
+      'While this is off, deleted messages are erased and do not appear here';
+
+  @override
+  String get deletedFeedEmpty => 'Nothing has been deleted yet';
+
+  @override
+  String get deletedFeedEmptyHint =>
+      'Only messages the app received before they were deleted appear here';
+
+  @override
+  String get deletedFeedEncrypted => 'Encrypted message';
 }

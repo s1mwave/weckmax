@@ -311,7 +311,7 @@ class AppDatabase {
     final opened = await openDatabase(
       target,
       // #***! каждый if oldVersion < N это шаг миграции, идут по порядку
-      version: 31,
+      version: 32,
       onOpen: (db) => db.execute('PRAGMA foreign_keys = ON'),
       onCreate: (db, _) => _createTables(db),
       onUpgrade: (db, oldVersion, newVersion) async {
@@ -482,6 +482,9 @@ class AppDatabase {
         if (oldVersion < 31) {
           await db.execute(_chatScrollSchema);
         }
+        if (oldVersion < 32) {
+          await _createDeletedLog(db);
+        }
       },
     );
     await _dropLegacyExposedDb();
@@ -518,6 +521,7 @@ class AppDatabase {
     await db.execute(_messageRangesSchema);
     await db.execute(_phonebookSyncSchema);
     await db.execute(_chatScrollSchema);
+    await _createDeletedLog(db);
     await _createIndexes(db);
     await _createChatParticipantsIndex(db);
   }
@@ -548,6 +552,14 @@ class AppDatabase {
     );
     await db.execute(
       'CREATE INDEX IF NOT EXISTS idx_messages_pending ON messages(account_id, status)',
+    );
+  }
+
+  static Future<void> _createDeletedLog(Database db) async {
+    await db.execute(_deletedLogSchema);
+    await db.execute(
+      'CREATE INDEX IF NOT EXISTS idx_messages_deleted '
+      'ON messages(account_id) WHERE deleted = 1',
     );
   }
 
@@ -713,6 +725,17 @@ class AppDatabase {
       e2ee       INTEGER NOT NULL DEFAULT 0,
       typing_ms  INTEGER,
       PRIMARY KEY (id, account_id),
+      FOREIGN KEY (chat_id, account_id) REFERENCES chats_cache (id, account_id) ON DELETE CASCADE
+    )
+  ''';
+
+  static const _deletedLogSchema = '''
+    CREATE TABLE IF NOT EXISTS deleted_log (
+      account_id INTEGER NOT NULL,
+      chat_id    INTEGER NOT NULL,
+      message_id TEXT    NOT NULL,
+      deleted_at INTEGER NOT NULL,
+      PRIMARY KEY (account_id, message_id),
       FOREIGN KEY (chat_id, account_id) REFERENCES chats_cache (id, account_id) ON DELETE CASCADE
     )
   ''';
@@ -1664,15 +1687,7 @@ class AppDatabase {
     int accountId,
     int chatId,
     String messageId,
-  ) async {
-    final db = await _instance;
-    await db.update(
-      'messages',
-      {'deleted': 1},
-      where: 'account_id = ? AND chat_id = ? AND id = ?',
-      whereArgs: [accountId, chatId, messageId],
-    );
-  }
+  ) => markMessagesDeleted(accountId, chatId, [messageId]);
 
   static Future<void> markMessagesDeleted(
     int accountId,
@@ -1681,9 +1696,17 @@ class AppDatabase {
   ) async {
     if (messageIds.isEmpty) return;
     final db = await _instance;
+    final deletedAt = DateTime.now().millisecondsSinceEpoch;
     await db.transaction((txn) async {
       final batch = txn.batch();
       for (final id in messageIds) {
+        batch.rawInsert(
+          'INSERT OR IGNORE INTO deleted_log '
+          '(account_id, chat_id, message_id, deleted_at) '
+          'SELECT account_id, chat_id, id, ? FROM messages '
+          'WHERE account_id = ? AND chat_id = ? AND id = ? AND deleted = 0',
+          [deletedAt, accountId, chatId, id],
+        );
         batch.update(
           'messages',
           {'deleted': 1},
@@ -1695,9 +1718,33 @@ class AppDatabase {
     });
   }
 
+  static Future<List<Map<String, dynamic>>> loadDeletedMessages(
+    int accountId, {
+    required int limit,
+    Set<int> excludedChatIds = const {},
+  }) async {
+    final db = await _instance;
+    final excluded = excludedChatIds.isEmpty
+        ? ''
+        : 'AND m.chat_id NOT IN (${excludedChatIds.join(',')}) ';
+    return db.rawQuery(
+      'SELECT m.*, COALESCE(d.deleted_at, m.time) AS deleted_at '
+      'FROM messages m LEFT JOIN deleted_log d '
+      'ON d.account_id = m.account_id AND d.message_id = m.id '
+      'WHERE m.account_id = ? AND m.deleted = 1 AND m.sender_id <> ? $excluded'
+      'ORDER BY COALESCE(d.deleted_at, m.time) DESC, m.time DESC LIMIT ?',
+      [accountId, accountId, limit],
+    );
+  }
+
   static Future<void> clearMessages(int accountId, int chatId) async {
     final db = await _instance;
     await db.transaction((txn) async {
+      await txn.delete(
+        'deleted_log',
+        where: 'account_id = ? AND chat_id = ?',
+        whereArgs: [accountId, chatId],
+      );
       await txn.delete(
         'messages',
         where: 'account_id = ? AND chat_id = ?',

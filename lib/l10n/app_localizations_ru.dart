@@ -7553,4 +7553,62 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get storyShowFailed => 'Не удалось вернуть истории';
+
+  @override
+  String get chatAntiReadTitle => 'Нечиталка';
+
+  @override
+  String get chatAntiReadHint =>
+      'Видит ли собеседник, что вы прочитали сообщения в этом чате';
+
+  @override
+  String get chatAntiReadInherit => 'Как в настройках';
+
+  @override
+  String get chatAntiReadOn => 'Скрывать прочтение';
+
+  @override
+  String get chatAntiReadOff => 'Показывать прочтение';
+
+  @override
+  String get peerNoteTitle => 'Заметка';
+
+  @override
+  String get peerNoteAdd => 'Добавить заметку';
+
+  @override
+  String get peerNoteEdit => 'Изменить заметку';
+
+  @override
+  String get peerNoteHint => 'Что важно помнить об этом человеке?';
+
+  @override
+  String get peerNotePrivacyHint =>
+      'Хранится на этом устройстве, видна только вам';
+
+  @override
+  String get peerNoteDelete => 'Удалить заметку';
+
+  @override
+  String get deletedFeedTitle => 'Удалённые сообщения';
+
+  @override
+  String get deletedFeedSubtitle => 'Что удалили собеседники во всех чатах';
+
+  @override
+  String get deletedFeedEnable => 'Сохранять удалённые';
+
+  @override
+  String get deletedFeedEnableSubtitle =>
+      'Пока выключено, удалённые сообщения стираются и сюда не попадают';
+
+  @override
+  String get deletedFeedEmpty => 'Пока ничего не удалили';
+
+  @override
+  String get deletedFeedEmptyHint =>
+      'Сюда попадает только то, что приложение успело получить до удаления';
+
+  @override
+  String get deletedFeedEncrypted => 'Зашифрованное сообщение';
 }

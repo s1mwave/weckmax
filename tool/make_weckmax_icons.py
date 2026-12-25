@@ -8,8 +8,8 @@ RUNNER = ROOT / "ios" / "Runner"
 APP_ICON = RUNNER / "Assets.xcassets" / "AppIcon.appiconset"
 SIZE = 1024
 SCALE = 4
-START = (124, 58, 237)
-END = (34, 211, 238)
+START = (190, 24, 93)
+END = (251, 146, 60)
 LETTER = [(196, 330), (352, 716), (512, 420), (672, 716), (828, 330)]
 STROKE = 104
 

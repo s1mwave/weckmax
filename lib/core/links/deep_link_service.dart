@@ -22,7 +22,7 @@ import 'desktop_url_scheme.dart';
 import 'max_link.dart';
 import '../config/build_profile.dart';
 
-// #***! диплинки weckmax:// и max:// и переходы из пушей
+// #***! диплинки weckmaxplus:// и max:// и переходы из пушей
 class DeepLinkService {
   DeepLinkService._();
 
@@ -205,7 +205,7 @@ class DeepLinkService {
   }
 
   ({int? chatId, int? userId})? _parsePushTarget(Uri uri) {
-    if (uri.scheme.toLowerCase() != 'weckmax') return null;
+    if (uri.scheme.toLowerCase() != 'weckmaxplus') return null;
 
     final segments = <String>[
       if (uri.host.isNotEmpty) uri.host,
@@ -253,7 +253,7 @@ class DeepLinkService {
 
   WebPushSubscription? _parseWebPushLink(Uri uri) {
     if (!Platform.isIOS) return null;
-    if (uri.scheme.toLowerCase() != 'weckmax') return null;
+    if (uri.scheme.toLowerCase() != 'weckmaxplus') return null;
 
     final segments = <String>[
       if (uri.host.isNotEmpty) uri.host,
@@ -309,11 +309,11 @@ class DeepLinkService {
     final scheme = uri.scheme.toLowerCase();
     final host = uri.host.toLowerCase();
     final segments = <String>[
-      if (scheme == 'weckmax' && host.isNotEmpty) host,
+      if (scheme == 'weckmaxplus' && host.isNotEmpty) host,
       ...uri.pathSegments,
     ].where((s) => s.isNotEmpty).toList();
 
-    if (scheme == 'weckmax') {
+    if (scheme == 'weckmaxplus') {
       return segments.length == 1 && segments.first == 'export-logs';
     }
     return false;
@@ -328,7 +328,7 @@ class DeepLinkService {
       return null;
     }
 
-    if (scheme == 'weckmax' || scheme == 'max') {
+    if (scheme == 'weckmaxplus' || scheme == 'max') {
       final segments = <String>[
         if (uri.host.isNotEmpty && uri.host.toLowerCase() != 'max.ru') uri.host,
         ...uri.pathSegments,

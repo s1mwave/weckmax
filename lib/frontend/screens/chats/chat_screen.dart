@@ -50,6 +50,7 @@ import '../../../core/push/notification_bridge.dart';
 import '../../../core/push/push_service.dart';
 import '../../../core/storage/app_database.dart';
 import '../../../core/storage/chat_activity_store.dart';
+import '../../../core/storage/chat_anti_read_store.dart';
 import '../../../core/storage/chat_members_store.dart';
 import '../../../core/crypto/chat_crypto_service.dart';
 import '../../../core/crypto/e2ee_service.dart';
@@ -1933,7 +1934,10 @@ class _ChatScreenState extends State<ChatScreen>
   Future<bool>? _serverCountsViews;
 
   Future<bool> _countsChannelViews() async {
-    if (KometSettings.antiRead.value || _myId == 0) return false;
+    if (_myId == 0 ||
+        ChatAntiReadStore.instance.readsStayLocal(_myId, widget.chatId)) {
+      return false;
+    }
     return _serverCountsViews ??= AppDatabase.getSyncValue(
       _myId,
       SyncKey.viewsCountEnabled,

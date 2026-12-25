@@ -17,9 +17,12 @@ import '../../../backend/modules/messages.dart' show ContactCache;
 import '../../../core/cache/info_cache.dart';
 import '../../../core/config/app_show_extra_info.dart';
 import '../../../core/config/app_stories.dart';
+import '../../../core/config/build_profile.dart';
 import '../../../core/protocol/packet.dart';
 import '../../../core/storage/app_database.dart';
+import '../../../core/storage/chat_anti_read_store.dart';
 import '../../../core/storage/chat_members_store.dart';
+import '../../../core/storage/peer_note_store.dart';
 import '../../../core/utils/format.dart';
 import '../../../core/utils/logger.dart';
 import '../../../core/utils/route_settle.dart';
@@ -34,6 +37,7 @@ import '../../widgets/attachment/photo_hero.dart';
 import '../../widgets/avatar_gallery.dart';
 import '../../widgets/photo_viewer.dart';
 import '../../widgets/chat_info/shared_content_tabs.dart';
+import '../../widgets/choice_sheet.dart';
 import '../../widgets/connection_status.dart';
 import '../../widgets/custom_notification.dart';
 import '../../widgets/direct_call.dart';
@@ -59,6 +63,7 @@ import 'chat_folders_sheet.dart';
 import 'chat_screen.dart';
 import 'group_invite_sheets.dart';
 import 'join_requests_screen.dart';
+import 'peer_note_sheet.dart';
 import 'profile_action_sheets.dart';
 import '../../../core/config/app_fonts.dart';
 import 'chat_info/chat_members_controller.dart';
@@ -1209,6 +1214,24 @@ class _ChatInfoScreenState extends State<ChatInfoScreen>
       ));
     }
 
+    if (BuildProfile.stealthPresence && widget.chatId != 0 && _myId != 0) {
+      entries.add((
+        icon: Symbols.mark_chat_read,
+        label: l10n.chatAntiReadTitle,
+        destructive: false,
+        onTap: _chooseAntiReadMode,
+      ));
+    }
+
+    if (_notePeerId != null) {
+      entries.add((
+        icon: Symbols.sticky_note_2,
+        label: _peerNote == null ? l10n.peerNoteAdd : l10n.peerNoteEdit,
+        destructive: false,
+        onTap: _editPeerNote,
+      ));
+    }
+
     if (widget.chatType == 'DIALOG') {
       if (_isContact) {
         entries.add((
@@ -1258,6 +1281,51 @@ class _ChatInfoScreenState extends State<ChatInfoScreen>
     ));
 
     return entries;
+  }
+
+  int? get _notePeerId {
+    final peerId = _otherId;
+    if (widget.chatType != 'DIALOG' || _myId == 0) return null;
+    return peerId == null || peerId == _myId ? null : peerId;
+  }
+
+  String? get _peerNote {
+    final peerId = _notePeerId;
+    if (peerId == null) return null;
+    return PeerNoteStore.instance.noteOf(_myId, peerId);
+  }
+
+  Future<void> _editPeerNote() async {
+    final peerId = _notePeerId;
+    if (peerId == null) return;
+    final note = await showPeerNoteSheet(context, initialNote: _peerNote ?? '');
+    if (note == null) return;
+    await PeerNoteStore.instance.setNote(_myId, peerId, note);
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _chooseAntiReadMode() async {
+    final store = ChatAntiReadStore.instance;
+    final mode = await showChoiceSheet<ChatAntiReadMode>(
+      context,
+      title: l10n.chatAntiReadTitle,
+      hint: l10n.chatAntiReadHint,
+      options: ChatAntiReadMode.values,
+      selected: store.modeOf(_myId, widget.chatId),
+      labelOf: (mode) => switch (mode) {
+        ChatAntiReadMode.inherit => l10n.chatAntiReadInherit,
+        ChatAntiReadMode.on => l10n.chatAntiReadOn,
+        ChatAntiReadMode.off => l10n.chatAntiReadOff,
+      },
+    );
+    if (mode == null) return;
+    await store.setMode(_myId, widget.chatId, mode);
+    if (store.readsStayLocal(_myId, widget.chatId)) return;
+    await chats.revealLocalReadAfterAction(
+      api,
+      widget.chatId,
+      accountId: _myId,
+    );
   }
 
   void _openJoinRequests() {
@@ -1985,6 +2053,11 @@ class _ChatInfoScreenState extends State<ChatInfoScreen>
           if (items.isNotEmpty) items.add(const SizedBox(height: 8));
           items.add(_simpleInfoCard(cs, l10n.chatInfoBio, bio));
         }
+      }
+      final note = _peerNote;
+      if (note != null) {
+        if (items.isNotEmpty) items.add(const SizedBox(height: 8));
+        items.add(_simpleInfoCard(cs, l10n.peerNoteTitle, note));
       }
     } else {
       final info = _chatInfo;

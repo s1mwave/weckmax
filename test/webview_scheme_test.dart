@@ -18,7 +18,7 @@ void main() {
     });
 
     test('hands app schemes over to the app', () {
-      for (final scheme in ['max', 'MAX', 'weckmax', 'tel', 'mailto', 'intent']) {
+      for (final scheme in ['max', 'MAX', 'weckmaxplus', 'tel', 'mailto', 'intent']) {
         expect(leavesWebView(scheme), isTrue, reason: scheme);
       }
     });

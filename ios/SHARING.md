@@ -37,9 +37,9 @@ WeckMax доступен в системном меню «Поделиться»
 
 Исходные идентификаторы:
 
-- приложение: `ru.weckmax.app`;
-- расширение: `ru.weckmax.app.ShareExtension`;
-- App Group: `group.ru.weckmax.app`.
+- приложение: `ru.weckmax.plus`;
+- расширение: `ru.weckmax.plus.ShareExtension`;
+- App Group: `group.ru.weckmax.plus`.
 
 Если при повторной подписи меняется App Group, значение `KometShareAppGroup` в обоих `Info.plist` должно совпадать с группой в `com.apple.security.application-groups` обоих исполняемых файлов. Изменение только Bundle ID не настраивает общий доступ. При самостоятельной сборке задайте `KOMET_SHARE_APP_GROUP` в настройках проекта для своей зарегистрированной группы.
 

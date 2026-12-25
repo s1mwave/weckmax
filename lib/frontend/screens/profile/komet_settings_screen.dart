@@ -10,6 +10,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../main.dart';
 import '../../widgets/section_header.dart';
 import '../../widgets/settings_card.dart';
+import '../chats/deleted_messages_screen.dart';
 import 'plugins_screen.dart';
 
 class KometSettingsScreen extends StatelessWidget {
@@ -23,7 +24,7 @@ class KometSettingsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: cs.surface,
       appBar: ConnectionTitleBar(
-        titleText: 'WeckMax',
+        titleText: 'WeckMax+',
         backgroundColor: cs.surface,
       ),
       body: SafeArea(
@@ -56,6 +57,17 @@ class KometSettingsScreen extends StatelessWidget {
                       subtitle: l10n.kometSettingsViewDeletedSubtitle,
                       value: value,
                       onChanged: KometSettings.setViewDeleted,
+                    ),
+                  ),
+                  SettingsNavTile(
+                    icon: Symbols.auto_delete,
+                    label: l10n.deletedFeedTitle,
+                    subtitle: l10n.deletedFeedSubtitle,
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const DeletedMessagesScreen(),
+                      ),
                     ),
                   ),
                   ValueListenableBuilder<bool>(

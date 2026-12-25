@@ -16,6 +16,7 @@ import '../../core/media/deleted_media_keeper.dart';
 import '../../core/storage/app_database.dart';
 import '../../core/storage/chat_activity_store.dart';
 import '../../core/storage/chat_members_store.dart';
+import '../../core/storage/chat_anti_read_store.dart';
 import '../../core/storage/ghost_read_store.dart';
 import '../../core/storage/token_storage.dart';
 import '../../core/utils/logger.dart';
@@ -575,7 +576,7 @@ class ChatsModule {
     final row = Map<String, dynamic>.from(rows.first);
     if ((row['unread_count'] as int? ?? 0) == 0) return;
 
-    final readsStayLocal = _readsStayLocal;
+    final readsStayLocal = _readsStayLocal(accountId, chatId);
     if (readsStayLocal) {
       await _rememberLocalRead(
         accountId,
@@ -618,7 +619,7 @@ class ChatsModule {
     int mark, {
     required int remaining,
   }) async {
-    final readsStayLocal = _readsStayLocal;
+    final readsStayLocal = _readsStayLocal(accountId, chatId);
     final msgIdNum = int.tryParse(messageId);
     if (msgIdNum != null && !readsStayLocal) {
       try {
@@ -947,7 +948,8 @@ class ChatsModule {
     unawaited(ChatInfoFetch.get(chatId));
   }
 
-  static bool get _readsStayLocal => KometSettings.readReceiptsStayLocal;
+  static bool _readsStayLocal(int accountId, int chatId) =>
+      ChatAntiReadStore.instance.readsStayLocal(accountId, chatId);
 
   Future<void> _rememberLocalRead(
     int accountId,
@@ -1032,7 +1034,9 @@ class ChatsModule {
     await GhostReadStore.instance.load();
     final entries = GhostReadStore.instance.snapshot();
     for (final entry in entries) {
-      if (entry.accountId != owner) continue;
+      if (entry.accountId != owner || _readsStayLocal(owner, entry.chatId)) {
+        continue;
+      }
       await _revealStoredRead(api, owner, entry.chatId);
     }
   }

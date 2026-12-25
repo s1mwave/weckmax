@@ -1,11 +1,10 @@
-name: WeckMax IPA
+name: WeckMax Plus IPA
 
 on:
   workflow_dispatch:
   push:
     branches:
-      - main
-      - weckmax
+      - plus
     paths:
       - 'lib/**'
       - 'test/**'
@@ -104,6 +103,9 @@ jobs:
           test/share_recipient_eligibility_test.dart
           test/account_token_store_test.dart
           test/per_chat_json_store_test.dart
+          test/chat_anti_read_test.dart
+          test/deleted_feed_test.dart
+          test/peer_note_test.dart
 
       - name: Build iOS (no codesign)
         run: |
@@ -125,14 +127,14 @@ jobs:
         run: |
           mkdir -p dist build/ios/Payload
           cp -R build/ios/iphoneos/Runner.app build/ios/Payload/
-          (cd build/ios && zip -qr ../../dist/WeckMax-ios-unsigned.ipa Payload)
+          (cd build/ios && zip -qr ../../dist/WeckMaxPlus-ios-unsigned.ipa Payload)
           rm -rf build/ios/Payload
 
       - name: Upload unsigned iOS artifact
         uses: actions/upload-artifact@v4
         with:
-          name: weckmax-ios-unsigned
-          path: dist/WeckMax-ios-unsigned.ipa
+          name: weckmax-plus-ios-unsigned
+          path: dist/WeckMaxPlus-ios-unsigned.ipa
           if-no-files-found: error
           retention-days: 30
 
@@ -146,12 +148,12 @@ jobs:
         run: |
           mkdir -p dist build/ios/Payload
           cp -R build/ios/iphoneos/Runner.app build/ios/Payload/
-          (cd build/ios && zip -qr ../../dist/WeckMax-ios-pseudosigned.ipa Payload)
+          (cd build/ios && zip -qr ../../dist/WeckMaxPlus-ios-pseudosigned.ipa Payload)
 
       - name: Upload iOS artifact
         uses: actions/upload-artifact@v4
         with:
-          name: weckmax-ios-pseudosigned
-          path: dist/WeckMax-ios-pseudosigned.ipa
+          name: weckmax-plus-ios-pseudosigned
+          path: dist/WeckMaxPlus-ios-pseudosigned.ipa
           if-no-files-found: error
           retention-days: 30

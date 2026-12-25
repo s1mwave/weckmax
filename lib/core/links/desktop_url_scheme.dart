@@ -3,7 +3,7 @@ import 'dart:io';
 import '../utils/logger.dart';
 
 // #***! схемы которые вешаем на себя
-const List<String> _schemes = ['weckmax', 'max'];
+const List<String> _schemes = ['weckmaxplus', 'max'];
 
 // #***! регистрация схем в системе, на мобилках это манифест
 abstract class DesktopUrlScheme {

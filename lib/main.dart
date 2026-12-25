@@ -26,7 +26,9 @@ import 'core/cache/self_presence.dart';
 import 'core/storage/app_instance.dart';
 import 'core/storage/draft_store.dart';
 import 'core/storage/archived_chats_store.dart';
+import 'core/storage/chat_anti_read_store.dart';
 import 'core/storage/ghost_read_store.dart';
+import 'core/storage/peer_note_store.dart';
 import 'core/storage/local_contact_avatars.dart';
 import 'core/crypto/e2ee_service.dart';
 import 'core/crypto/encrypted_photo_cache.dart';
@@ -312,6 +314,8 @@ void main(List<String> args) async {
   await DraftStore.instance.load();
   await ArchivedChatsStore.instance.load();
   await GhostReadStore.instance.load();
+  await ChatAntiReadStore.instance.load();
+  await PeerNoteStore.instance.load();
   await LocalContactAvatars.instance.load();
   await badgeFuture;
   await notificationsFuture;

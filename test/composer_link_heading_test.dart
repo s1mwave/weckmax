@@ -154,7 +154,7 @@ void main() {
     test('adds a scheme to bare domains', () {
       expect(linkFromInput(' example.com/a '), 'https://example.com/a');
       expect(linkFromInput('Https://Example.com'), 'Https://Example.com');
-      expect(linkFromInput('weckmax://chat'), 'weckmax://chat');
+      expect(linkFromInput('weckmaxplus://chat'), 'weckmaxplus://chat');
     });
 
     test('rejects text that is not a link', () {

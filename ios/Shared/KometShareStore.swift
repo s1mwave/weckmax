@@ -75,7 +75,7 @@ final class KometShareStore {
 
   convenience init() throws {
     let configured = Bundle.main.object(forInfoDictionaryKey: "KometShareAppGroup") as? String
-    let group = configured?.isEmpty == false ? configured! : "group.ru.weckmax.app"
+    let group = configured?.isEmpty == false ? configured! : "group.ru.weckmax.plus"
     guard let container = FileManager.default.containerURL(
       forSecurityApplicationGroupIdentifier: group
     ) else {

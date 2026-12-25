@@ -17,6 +17,7 @@ import '../config/komet_settings.dart';
 import '../protocol/opcode_map.dart';
 import '../storage/app_instance.dart';
 import '../storage/app_database.dart';
+import '../storage/chat_anti_read_store.dart';
 import '../storage/token_storage.dart';
 import '../transport/network_core.dart';
 import '../utils/logger.dart';
@@ -111,7 +112,8 @@ Future<void> _handleMarkRead(String payloadJson) async {
 
   await _prepareIsolate();
   await KometSettings.load();
-  if (KometSettings.readReceiptsStayLocal) return;
+  await ChatAntiReadStore.instance.load();
+  if (ChatAntiReadStore.instance.readsStayLocal(account, chatId)) return;
 
   await _withSession(account, (api) async {
     final response = await api.sendRequest(Opcode.chatMark, {

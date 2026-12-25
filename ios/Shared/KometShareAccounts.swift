@@ -82,7 +82,7 @@ final class KometShareAccounts {
   private let credentialStore: KometShareCredentialStorage
 
   convenience init() throws {
-    let group = Bundle.main.object(forInfoDictionaryKey: "KometShareAppGroup") as? String ?? "group.ru.weckmax.app"
+    let group = Bundle.main.object(forInfoDictionaryKey: "KometShareAppGroup") as? String ?? "group.ru.weckmax.plus"
     guard let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) else {
       throw KometShareError.unavailableContainer
     }
